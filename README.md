@@ -6,7 +6,7 @@ Plain HTML, CSS and JavaScript. No build step, no login. Vercel serves the folde
 
 - `index.html`, `app.css`, `app.js`: the app
 - `data.js`: prompts, captions, stories, sources
-- `art/`: step pictures (`1a` shapes, `1b` outline, `1c` print) and the story picture sheet (`bits2.webp`)
+- `art/`: step pictures (`1a` shapes, `1b` outline, `1c` print) and the story picture sheet (`bits3.webp`)
 - `t/`: small versions for the wall
 - `sw.js`: offline copy. Raise `VERSION` when a picture or font changes.
 

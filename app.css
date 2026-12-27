@@ -98,7 +98,7 @@ h2.s{font-size:27px;color:var(--p);margin:36px 0 12px}
 
 /* Story cards */
 .ico{display:block;background:var(--ink);position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;border-radius:3px}
-.ico::before{content:"";position:absolute;inset:0;background:url(art/bits2.webp) var(--x) var(--y)/800% auto}
+.ico::before{content:"";position:absolute;inset:0;background:url(art/bits3.webp) var(--x) var(--y)/800% auto}
 :root[data-ink] .ico::before{filter:grayscale(1) brightness(1.4)}
 :root[data-ink] .ico::after{content:"";position:absolute;inset:0;background:var(--paper);mix-blend-mode:multiply}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scroll-padding:18px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
