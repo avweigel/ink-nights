@@ -1,15 +1,52 @@
 # 31 nights of ink
 
-A drawing challenge that lives on the phone: 31 prompts, three step pictures each, stories to borrow, and a block to carve.
+**Open the app: https://ink-nights.vercel.app**
 
-Plain HTML, CSS and JavaScript. No build step, no login. Vercel serves the folder as it is.
+A drawing challenge that lives on your phone. 31 prompts in a witchy, Norse, linocut style, for getting back into ink drawing before buying a lino kit. Nothing is dated, so skip as many nights as you like.
+
+![The five tabs: Tonight, Prints, Stories, Carve and More](docs/screens.webp)
+
+## Put it on your phone
+
+Open the link in Safari, tap Share, then Add to Home Screen. Open it once online so the pictures save. After that it works offline.
+
+## What's in it
+
+- **Tonight:** one print in three steps (shapes, outline, finished print), with a grid, a mirror flip, a short version, stories to borrow and ideas to work in
+- **Start drawing:** full screen with zoom, an idea button and a candle timer from 1 minute to 2 hours
+- **Prints:** a wall that fills up as you draw, with room for photos of your own pages
+- **Stories:** 224 bits of myth, folklore, nature and craft, each with its own picture
+- **Carve:** a small lino block to cut with a finger, then print
+- **More:** ink colors, backup, and riddles for nine hidden things. Don't read `app.js` if you want to find them yourself.
+
+## The 31 nights
+
+| Chapter | Nights |
+| --- | --- |
+| Line | 1 Crescent moon; 2 Fern frond; 3 Dagger; 4 Three mushrooms; 5 Hamsa; 6 Key with thorns; 7 Moth, wings open |
+| Texture | 8 Sampler page; 9 Single feather; 10 Raven head; 11 Gnarled branch; 12 Snake; 13 Sleeping fox; 14 Beetle |
+| Black and white | 15 Night window; 16 One leaf, twice; 17 Crow silhouette; 18 Moonlit forest; 19 Candle and smoke; 20 Poison garden; 21 Skull and flowers |
+| Norse and knotwork | 22 Two strand twist; 23 Ring chain; 24 Ribbon beast; 25 Your initials in runes; 26 Two ravens; 27 World tree; 28 Wolf in a frame |
+| Make a print design | 29 Six thumbnails; 30 Full size drawing; 31 Final, mirrored |
+
+## Saving
+
+Everything is saved on the phone first. Signing in with Google under More also keeps a copy in Supabase: drawings done, photos, the carved block, kept stories and settings. See [supabase](supabase/README.md).
+
+## What's where
+
+Plain HTML, CSS and JavaScript, no build step. Vercel puts every push to `main` online by itself.
 
 - `index.html`, `app.css`, `app.js`: the app
-- `data.js`: prompts, captions, stories, sources
-- `art/`: step pictures (`1a` shapes, `1b` outline, `1c` print) and the story picture sheet (`bits3.webp`)
-- `t/`: small versions for the wall
+- `data.js`: prompts, captions, stories with sources, ideas
+- `sync.js`: sign-in and backup
 - `sw.js`: offline copy. Raise `VERSION` when a picture or font changes.
+- `art/`: step pictures (`1a` shapes, `1b` outline, `1c` print) and the story picture sheet
+- `t/`: small versions for the wall
+- `supabase/`: database setup
+- `tools/`: the scripts that draw every picture
+- `fonts/`, `vendor/`: Almendra and Alegreya Sans, and the Supabase library, with their licenses
 
-Everything is stored on the phone first. Signing in under More adds a backup in Supabase (`sync.js`): table `ink_items`, function `ink_sync` and the private bucket `ink-pages` in the data-hub project. The key in `sync.js` is the public one.
+## About the stories
 
-There are nine hidden things. Don't read `app.js` if you want to find them yourself.
+Stories with a link were checked against that page. Old texts are named without a link. The rest are general knowledge and weren't looked up one by one.

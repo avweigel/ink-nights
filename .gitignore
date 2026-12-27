@@ -1,0 +1,5 @@
+tools/art/
+tools/*.png
+tools/*.json
+tools/*.svg
+__pycache__/
