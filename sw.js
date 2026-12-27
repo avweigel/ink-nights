@@ -1,15 +1,16 @@
 // Saves the whole app on the phone so it works offline.
-// Change VERSION whenever a picture changes, so phones fetch the new ones.
-const VERSION='ink-1';
-const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','art/bits.webp'];
-for(let n=1;n<=31;n++)for(const k of'abc')FILES.push(`art/${n}${k}.webp`);
+// Change VERSION whenever a picture or font changes, so phones fetch the new ones.
+const VERSION='ink-2';
+const CODE=['./','app.css','data.js','app.js'];
+const FILES=[...CODE,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','art/bits.webp','art/squirrel.webp',...['almendra','almendra-ext','sans-400','sans-700','sans-ext-400','sans-ext-700'].map(f=>`fonts/${f}.woff2`)];
+for(let n=1;n<=31;n++){for(const k of'abc')FILES.push(`art/${n}${k}.webp`);FILES.push(`t/${n}b.webp`,`t/${n}c.webp`)}
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('ink-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{
-  const u=new URL(e.request.url);if(e.request.method!=='GET')return;
-  const keep=r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(VERSION).then(x=>x.put(e.request,c)))}return r};
-  // The page itself: newest first, saved copy when offline.
-  if(e.request.mode==='navigate')e.respondWith(fetch(e.request).then(keep).catch(()=>caches.match('./')));
-  // Pictures and fonts: saved copy first.
-  else if(u.origin===location.origin||/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))e.respondWith(caches.match(e.request).then(m=>m||fetch(e.request).then(keep)));
+  const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  const page=e.request.mode==='navigate',key=page?'./':e.request;
+  const keep=r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(VERSION).then(x=>x.put(key,c)))}return r};
+  // Page and code: newest first, saved copy when offline. Pictures and fonts: saved copy first.
+  if(page||/\.(css|js)$/.test(u.pathname))e.respondWith(fetch(e.request).then(keep).catch(()=>caches.match(key)));
+  else e.respondWith(caches.match(e.request).then(m=>m||fetch(e.request).then(keep)));
 });

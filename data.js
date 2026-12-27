@@ -1,0 +1,163 @@
+// Words for the app: prompts, step captions, stories.
+const ART=[
+['Two overlapping circles','Ink only the crescent','Split it up, fill each part'],
+['A curve with ribs','Draw a slim leaflet on each rib','Fringe every leaflet'],
+['Center line and boxes','Curve the edges','Shade one side of the blade'],
+['Ovals on sticks','Caps, then stems','Lines follow the curve of the cap'],
+['Three round fingers, two wings, a deep bowl','Inner line, eye, then petals all around','Black behind, a new pattern in each part'],
+['Rings, line, wavy line','Choose over or under','Add leaves and thorns'],
+['Center line and triangles','Round off the wings','Dark bands and eye spots'],
+['Nine boxes','A few strokes in each','Fill them, light to dark'],
+['A long curve and a leaf shape','Barbs at a slant, plus three splits','Dark bands, fluff at the base'],
+['Circle, wedge, two neck lines','Heavy bill, small eye','Short marks on the face, long on the neck'],
+['One bent line, then twigs and knots','Thicken it, bend the lines around the knots','Dark along the lower side'],
+['An S with crossbars','Fat in the middle, zigzag down the back','Scales, dark along the zigzag'],
+['Circle, wedge, curved tail','Closed eyes, nose on the tail','Fur follows the curl'],
+['Circles on a center line','Wing cases, legs, jaws','A different design on each side'],
+['Pointed arch, cross and a sill','Moon, frame, a solid black cat','Black sky, bare paper for stars'],
+['Two ovals with a line between','The same leaf twice','Black on white, white on black'],
+['Tilted oval, circle, wedge, tail','One smooth outline','Solid black, ten white lines'],
+['Posts, a circle, a ground line','Black trunks in front, white behind','Birch marks, bark lines, moonlight'],
+['Box, teardrop, plate, curl','Drips, flame, a ribbon of smoke','Rays make the glow'],
+['A stem with bells on short lines','Tubes with spotted mouths','Shade the side near the stem'],
+['Circle, jaw box, flower circles','Solid black sockets first','Lines wrap around the skull'],
+['Two waves around a ring','Over, under, all the way round','One strand is thread, one is snake'],
+['Two waves, a circle on each crossing','Alternate over and under','Stripes on the rings, beads on the band'],
+['One long loop, plus a leg','Give it width, then weave','Eye, hip spirals, short shading lines'],
+['A stone and one shared stem','A on the left, W on the right','Rune border, moons and grass'],
+['Mirror two birds on a center line','Same pose, same branch','Scales on one, strokes on the other'],
+['A ring, a trunk, looping lines','Branches cross over and under','Bark, leaves, soil and stars'],
+['Circle, muzzle box, two tall ears','Jagged cheeks, slanted eyes','Dark mask, pale cheeks, ears past the frame'],
+['Six small boxes, same shape as your block','One idea, six layouts','Brush pen only, circle the best'],
+['A 10 by 15 frame, simple shapes','Outlines, then the big blacks','Fine lines last, none too thin'],
+['Ink the final drawing','Trace it in reverse','Transfer it, then cut away the light parts']];
+const BITS={"1": [[0, "Norse", "In Norse myth the moon is a man, Máni, chased across the sky by a wolf named Hati.", "Prose Edda", "https://www.voluspa.org/gylfaginning11-20.htm"],
+  [1, "Norse", "In one Eddic poem every kind of being has its own name for the moon. The elves call it the counter of years.", "Wikipedia, Máni", "https://en.wikipedia.org/wiki/M%C3%A1ni"],
+  [2, "Nature", "The faint glow on the dark part of a thin moon is earthshine: sunlight that bounced off Earth first."]],
+"2": [[3, "Swedish", "The fern flower was said to open only at midnight on Midsummer’s Eve, guarded by magic.", "Wikipedia, Fern flower", "https://en.wikipedia.org/wiki/Fern_flower"],
+  [4, "Nature", "Ferns never bloom. They spread by dust-fine spores, and one plant can release millions in its life.", "San Diego Zoo", "https://animals.sandiegozoo.org/plants/ferns"],
+  [5, "Deep time", "Ferns turn up in fossils from over 100 million years before the first dinosaurs.", "Almanac", "https://www.almanac.com/news/editors-musings/fern-folklore"]],
+"3": [[6, "Egypt", "Tutankhamun was buried with a dagger whose iron blade came from a meteorite.", "Eos", "https://eos.org/articles/pharaohs-iron-dagger-made-from-a-meteorite-study-confirms"],
+  [7, "Norse", "Tyrfing, a cursed sword in the sagas, must kill a man every time it is drawn.", "Hervarar saga"],
+  [8, "Nature", "Slice and etch an iron meteorite and crossed bands appear, like natural cross hatching. They form as the metal cools over millions of years."]],
+"4": [[9, "Folklore", "Mushrooms growing in a circle were said to mark where elves had danced. Swedes call them älvringar, elf rings."],
+  [10, "Nature", "Fly agaric lives joined to the roots of trees such as birch and spruce, trading water and minerals for sugar."],
+  [11, "Myth check", "The idea that berserkers ate fly agaric dates from 1784. The sagas never mention it."]],
+"5": [[12, "The name", "Hamsa comes from the Arabic word for five, for the five fingers.", "Wikipedia, Hamsa", "https://en.wikipedia.org/wiki/Hamsa"],
+  [13, "Shared charm", "Muslims know it as the Hand of Fatima, Jews as the Hand of Miriam, and Levantine Christians as the Hand of Mary.", "Times of Israel", "https://blogs.timesofisrael.com/the-hamsa-in-jewish-thought-and-practice/"],
+  [14, "Greece", "Ancient Greek drinking cups often had two big eyes painted on them, so a drinker seemed to wear a mask."]],
+"6": [[15, "Norse", "Odin put the valkyrie Sigrdrífa to sleep by pricking her with a sleep thorn.", "Poetic Edda"],
+  [16, "Runes", "The rune ᚦ was called “giant” in Old Norse and “thorn” in Old English."],
+  [17, "Nature", "Roses have no true thorns. Theirs are prickles, which grow from the skin and snap off cleanly."]],
+"7": [[18, "Nature", "An adult luna moth cannot eat. It lives for about a week, just long enough to mate.", "Missouri Conservation", "https://mdc.mo.gov/discover-nature/field-guide/luna-moth"],
+  [19, "Nature", "Some male moths can smell a female from more than 11 km away with those feathery antennae.", "Live Science", "https://www.livescience.com/21933-moth-week-facts.html"],
+  [20, "Aztec", "Itzpapalotl, the Obsidian Butterfly, was a fearsome goddess with wings edged in stone blades."]],
+"8": [[21, "Norse", "In the poem Darraðarljóð, valkyries weave the outcome of a battle on a loom weighted with heads.", "Njáls saga"],
+  [22, "Nature", "Moss has no true roots. It drinks straight through its leaves."]],
+"9": [[23, "Norse", "Freyja owns a cloak of falcon feathers that lets the wearer fly. Loki keeps borrowing it.", "Prose Edda"],
+  [24, "Egypt", "After death, your heart was weighed against the feather of Ma’at, goddess of truth."]],
+"10": [[25, "Nature", "In tests at Lund University, ravens saved the right tool for a job up to 17 hours ahead.", "Lund University", "https://www.lunduniversity.lu.se/article/ravens-parallel-great-apes-their-planning-abilities"],
+  [26, "Norse", "Viking war leaders are said to have carried raven banners. A flapping raven promised victory."]],
+"11": [[27, "Sweden", "Old Tjikko, a scruffy little spruce in Dalarna, grows from roots about 9,550 years old.", "Guinness World Records", "https://www.guinnessworldrecords.com/world-records/oldest-living-individual-tree-(roots)"],
+  [28, "Norse", "The gods made the first people, Ask and Embla, from two trees found on the shore.", "Prose Edda"]],
+"12": [[29, "Norse", "Jörmungandr, the Midgard Serpent, is so long that he circles the world and bites his own tail.", "Prose Edda"],
+  [30, "Nature", "Snakes have no eyelids. A clear scale covers each eye, and it comes off with the shed skin."]],
+"13": [[31, "Finland", "The Finnish word for northern lights means fox fires. An arctic fox brushes the hills with its tail and throws up sparks.", "NASA", "https://science.nasa.gov/image-article/apod-2025-december-12-northern-fox-fires/"],
+  [32, "Japan", "A fox spirit, or kitsune, grows more tails as it gets older and wiser, up to nine."]],
+"14": [[33, "Nature", "Some dung beetles steer by the Milky Way. Researchers at Lund University helped work it out.", "National Geographic", "https://www.nationalgeographic.com/animals/article/dung-beetles-milky-way-navigation"],
+  [34, "Egypt", "The god Khepri rolled the sun across the sky the way a scarab rolls its ball."]],
+"15": [[35, "Swedish", "Orion’s Belt has been called Friggerock, the distaff the goddess Frigg spins with.", "Wikipedia, Orion’s Belt", "https://en.wikipedia.org/wiki/Orion%27s_Belt"],
+  [36, "Nature", "The usual green of the northern lights is glowing oxygen, about 100 km or more above you."]],
+"16": [[37, "Norse", "Everything swore not to hurt Baldr except the mistletoe, which seemed too young to ask. It killed him.", "Prose Edda"],
+  [38, "Nature", "Most autumn yellow was in the leaf all summer. It shows when the green breaks down."]],
+"17": [[39, "Nature", "Crows in Seattle still scold a caveman mask worn by people who once trapped them, and they taught their young to do it too.", "National Wildlife", "https://nwf.org/Magazines/National-Wildlife/2020/June-July/Conservation/Crow-Smarts"],
+  [40, "Irish", "The Morrígan, a goddess of war and fate, appears over battlefields as a crow."]],
+"18": [[41, "Swedish", "The skogsrå, keeper of the forest, is a beautiful woman from the front. Her back is hollow or covered in bark.", "Wikipedia, Skogsrå", "https://en.wikipedia.org/wiki/Skogsr%C3%A5"],
+  [42, "Norse", "In the Ironwood, an old giantess raises the wolves that chase the sun and moon.", "Prose Edda"]],
+"19": [[43, "Nordic", "December 13 was once counted as the longest night of the year, when the dangerous spirit Lussi rode out.", "University of South-Eastern Norway", "https://www.usn.no/news-archive/lucia-and-lussi-one-good-one-evil"],
+  [44, "Nature", "A candle flame is only teardrop shaped because of gravity. In orbit it is round and blue.", "NASA", "https://science.nasa.gov/svs/nasa-studies-fire-in-microgravity/"]],
+"20": [[45, "Viking Age", "A woman buried at Fyrkat in Denmark had a metal staff and a purse of henbane seeds. She may have been a seeress.", "National Museum of Denmark", "https://en.natmus.dk/historical-knowledge/denmark/prehistoric-period-until-1050-ad/the-viking-age/religion-magic-death-and-rituals/a-seeress-from-fyrkat"],
+  [46, "Greece", "Belladonna’s scientific name, Atropa, comes from Atropos, the Fate who cuts the thread of life."]],
+"21": [[47, "Norse", "The gods made the sky from the skull of the giant Ymir and set a dwarf under each corner.", "Prose Edda, Harvard", "https://hea-www.cfa.harvard.edu/ECT/pdf/Gangleri.pdf"],
+  [48, "Mexico", "On the Day of the Dead, bright marigolds guide the spirits home."]],
+"22": [[49, "Norse", "The Norns decide each person’s fate. In one Eddic poem they twist it as golden threads.", "Poetic Edda"],
+  [50, "Nature", "DNA is a two strand twist too, and it almost always turns to the right."]],
+"23": [[51, "Norse", "Odin’s gold ring Draupnir drips eight new rings every ninth night.", "Prose Edda"],
+  [52, "Nature", "Saturn’s rings are mostly pieces of water ice, and in most places only tens of meters thick."]],
+"24": [[53, "Close to home", "Uppland alone has well over a thousand runestones, more than anywhere else. Many wear a ribbon beast.", "Wikipedia, Greece runestones", "https://en.wikipedia.org/wiki/Greece_runestones"],
+  [54, "Norse", "Sigurd roasts a dragon’s heart, tastes it, and understands the birds. It is carved on a rock at Ramsund, west of Stockholm.", "University of Pittsburgh", "https://sites.pitt.edu/~dash/sigurdstone.html"]],
+"25": [[55, "Norse", "Odin won the runes after nine nights on a windswept tree, with no food or drink.", "Hávamál"],
+  [56, "Sweden", "People in Älvdalen, Dalarna, were still using runes in the early 1900s.", "ScienceNordic", "https://www.sciencenordic.com/language-linguistics-runes/isolated-people-in-sweden-only-stopped-using-runes-100-years-ago/1418110"]],
+"26": [[57, "Norse", "Huginn means thought and Muninn means memory. Odin fears losing Memory more.", "Poetic Edda"],
+  [58, "Nature", "Ravens often follow wolf packs to share the kill, and will even play with the pups."]],
+"27": [[59, "Norse", "A squirrel, Ratatoskr, runs up and down the world tree carrying insults between an eagle and a dragon.", "Prose Edda"],
+  [60, "Nature", "Pando in Utah looks like a forest of aspens. It is one tree, with about 47,000 trunks on one set of roots."]],
+"28": [[61, "Norse", "The ribbon that binds Fenrir is made of six things, including a cat’s footfall, a woman’s beard and the breath of a fish.", "Prose Edda, MIT", "https://web.mit.edu/norvin/www/somethingelse/fenris.html"],
+  [62, "Nature", "Howling wolves each slide to a different note, so a few can sound like a big pack."]],
+"29": [[63, "Myth check", "The vegvísir, or “Viking compass”, first appears in an Icelandic book from 1860. Lovely shape, but not Viking.", "Life in Norway", "https://www.lifeinnorway.net/vegvisir-viking-compass/"],
+  [64, "Gotland", "Gotland’s picture stones show ships with checkered sails, and Odin’s eight-legged horse."]],
+"30": [[65, "Bronze Age", "At Tanum on Sweden’s west coast, a horse pulling the sun is carved into the rock.", "West Sweden", "https://www.vastsverige.com/en/tanum/produkter/tanum-world-heritage/"],
+  [66, "Nature", "Bees build in hexagons because they fill a space with the least wax."]],
+"31": [[67, "Craft", "Linoleum is made from linseed oil, pressed from flax. Its inventor noticed the rubbery skin on an old can of paint.", "Hagley Museum", "https://hagley.org/node/1746"],
+  [68, "Craft", "The oldest printed book with a date on it is a Buddhist scroll from the year 868. Every page was carved in reverse."]]};
+const WORK={"1": "Hide a tiny wolf chasing the open side of the moon.", "2": "Add one impossible flower glowing among the leaves.", "3": "Fill the blade with crossed meteorite lines.", "4": "Set your mushrooms in a ring, with stars in the middle.", "5": "Hide a five somewhere: petals, dots or stars.", "6": "Hang the thorn rune from the key like a tag.", "7": "Put a crescent on each wing and make the antennae huge.", "8": "Make one box woven cloth and one box moss.", "9": "Balance your feather on a scale against a heart.", "10": "Give the raven something it is saving for later.", "11": "Draw more root than branch.", "12": "Let the snake close into a ring around a small world.", "13": "Turn the tail into northern lights.", "14": "Give the beetle a sun or the Milky Way to roll.", "15": "Put the three stars of Frigg’s distaff in the window.", "16": "Use mistletoe, with its paired leaves and berries.", "17": "Hide a small mask or a crescent in the crow.", "18": "Give one trunk a hollow with someone in it.", "19": "Let the smoke curl into a spirit.", "20": "Slip a pair of shears in among the leaves.", "21": "Fill the top of the skull with stars.", "22": "Make one strand thread and the other a snake.", "23": "Drop eight small rings from the big one.", "24": "Let a little bird watch from the ribbon.", "25": "Border the runes with nine small moons.", "26": "Give one raven a star and the other a key.", "27": "Hide the squirrel on the trunk.", "28": "Bind the wolf with a very thin ribbon.", "29": "Try one layout as a ship and one as a wheel.", "30": "Give your border a simple rock carving sun.", "31": "Tuck a flax flower into a corner as your mark."};
+const FIND=['crescent moon engraving','fern botanical illustration','antique dagger','mushroom botanical illustration','hamsa amulet','antique key','moth illustration','engraving hatching detail','feather drawing','raven head','gnarled branch','snake illustration','sleeping fox','beetle illustration','night sky moon woodcut','leaf botanical illustration','crow silhouette','moonlit forest woodcut','candle flame smoke','foxglove botanical illustration','vanitas skull flowers','interlace ornament','Borre style ring chain','Urnes style runestone Uppland','Elder Futhark runes','Huginn Muninn','Yggdrasil','wolf head engraving','linocut print','linocut print','linocut block'];
+const W=[
+['Line','Slow, confident lines, and thick against thin. Bold outline, finer inside: the backbone of tattoo flash.',[
+['Crescent moon','Draw 6 moons, each in one slow stroke per curve. Fill the best one with a tangle pattern you already love.','3 moons, no filling.'],
+['Fern frond','One curved stem, then every leaflet as two strokes. Pull the pen toward you and lift at the tip.','A frond with 8 leaflets.'],
+['Dagger','Outline with the 0.8, details with the 0.3. Keep the two sides matching by drawing a center line first.','Blade only.'],
+['Three mushrooms','Different heights, overlapping. Go over only the outside silhouette a second time to thicken it.','One mushroom.'],
+['Hamsa','The open hand charm against the evil eye. Keep the three fingers together as one block. Draw one half, match it across a center line, then fill it with tangles.','Outline, eye and petals.'],
+['Key with thorns','Wrap a thorny vine around an old key. Decide where it passes in front and where behind.','Vine around a straight stick.'],
+['Moth, wings open','Fold the page or use a center line. Bold outline, thin veins, patterned wing bands.','One wing.']]],
+['Texture','Feathers, fur, bark and scales. Marks follow the form, and they get denser in the shadow.',[
+['Sampler page','Draw 9 boxes: hatching, cross hatching, dots, short dashes, scales, wood grain, feathers, fur, moss.','4 boxes.'],
+['Single feather','Barbs angle off the shaft. Leave two or three splits so it looks worn.','Top half only.'],
+['Raven head','Short marks on the face, longer down the neck. Leave a ring of white around the eye.','Eye and beak.'],
+['Gnarled branch','Lines run along the branch and bend around each knot. Light on one side only.','One knot, up close.'],
+['Snake','One S curve. Scales big in the middle of the body and small toward the edges.','Pattern a third of it.'],
+['Sleeping fox','Curl it into a circle. Use fur marks only at the edges and in shadow, and leave the rest blank.','Tail and face.'],
+['Beetle','Give each wing case a different set of curved lines. Make it a little too fancy.','Body without legs.']]],
+['Black and white','Now think like a printmaker. No gray: every area is either ink or paper.',[
+['Night window','Fill the sky solid black and leave the moon and stars as bare paper.','A 5 cm square.'],
+['One leaf, twice','Draw it black on white, then white on black with the veins left as paper.','Two small leaves.'],
+['Crow silhouette','Solid black bird. Suggest feathers with only 10 white lines.','No white lines at all.'],
+['Moonlit forest','Black trunks in front, white trunks behind. Let the shapes explain the depth.','5 trunks and a moon.'],
+['Candle and smoke','Black background, white flame, smoke as one ribbon that changes width.','Flame only.'],
+['Poison garden','Foxglove, belladonna or henbane. Set white petals against black leaves.','One bloom.'],
+['Skull and flowers','Block in the big blacks with the brush pen first and add lines last.','Skull with solid eye sockets.']]],
+['Norse and knotwork','Over, under, over, under. Add beasts, runes and tattoo framing.',[
+['Two strand twist','Pencil two waves that cross. Ink the crossings first, alternating over and under, then join them.','4 crossings.'],
+['Ring chain','Interlock a row of rings with a band running through. This is a hallmark of the Viking Age Borre style.','3 rings.'],
+['Ribbon beast','A slim animal whose body becomes a loop, like those on the Urnes style runestones around Uppland.','Head and one loop.'],
+['Your initials in runes','Look up the Elder Futhark signs for your initials and stack them on one shared stem. Skip Othala and doubled Sowilo, which Nazi groups adopted.','One rune, drawn as carved wood.'],
+['Two ravens','Huginn and Muninn, facing each other. Mirror the pose but change the feather patterns.','One raven in solid black.'],
+['World tree','Roots and branches weave into knots and meet to form a circle.','Roots only.'],
+['Wolf in a frame','Wolf head inside a border of twists. Let one ear break the frame.','Border and silhouette.']]],
+['Make a print design','Three nights on one piece, sized for a first small block of 10 by 15 cm.',[
+['Six thumbnails','Pick your favorite subject so far and try 6 tiny layouts using only a brush pen. Circle one.','3 thumbnails.'],
+['Full size drawing','Draw it at 10 by 15 cm. Widen any line thinner than 1 mm, since thin ones are hard to carve around.','Pencil and big blacks.'],
+['Final, mirrored','Ink it cleanly, then trace it in reverse. Mark every area you would cut away, which is everything white.','Finish the ink, trace tomorrow.']]]];
+let n=0;
+const D=W.flatMap((w,i)=>w[2].map(d=>({id:++n,w:i,t:d[0],x:d[1],q:d[2]})));
+// Small technique diagrams, one per chapter.
+const P='var(--p)',B='var(--bone)',K='var(--ink)';
+const svg=(s,l)=>`<div class="sw"><svg viewBox="0 0 600 150" role="img" aria-label="${l}">${s}</svg></div>`;
+const T=(x,s)=>`<text x="${x}" y="145" fill="${B}" font-size="24" text-anchor="middle" font-family="Alegreya Sans,sans-serif">${s}</text>`;
+const leaf=(x,c,v,w)=>`<path d="M${x} 10Q${x+58} 58 ${x} 116Q${x-58} 58 ${x} 10Z" fill="${c}" stroke="${B}" stroke-width="${w}"/><path d="M${x} 24V112${[44,62,80].map(y=>`M${x} ${y+12}L${x+19} ${y-3}M${x} ${y+12}L${x-19} ${y-3}`).join('')}" stroke="${v}" fill="none" stroke-width="2.5"/>`;
+function hatch(){let s='',b=(x)=>`<rect x="${x}" y="10" width="120" height="106" fill="${B}"/>`;
+s+=b(30);for(let x=36,g=4;x<148;x+=g,g+=1.1)s+=`<path d="M${x} 12V114" stroke="${K}" stroke-width="2"/>`;
+s+=b(240);for(let i=0;i<10;i++){const x=246+i*i*1.25;s+=`<path d="M${x} 12V114" stroke="${K}" stroke-width="2"/>`}for(let y=16;y<114;y+=9)s+=`<path d="M242 ${y}H${300}" stroke="${K}" stroke-width="2"/>`;
+s+=b(450);let r=7;for(let i=0;i<330;i++){r=(r*16807)%2147483647;const u=r/2147483647;r=(r*16807)%2147483647;s+=`<circle cx="${(454+112*u*u).toFixed(1)}" cy="${(14+98*r/2147483647).toFixed(1)}" r="1.7" fill="${K}"/>`}
+return s+T(90,'Hatching')+T(300,'Cross hatching')+T(510,'Dots')}
+function knot(){const y=(x,g)=>62+g*40*Math.sin((x-30)*Math.PI/90);let s='';
+for(let k=0;k<=6;k++){const a=Math.max(30,30+90*k-45),b=Math.min(570,75+90*k),seg=g=>{let p='';for(let x=a;x<=b+2;x+=3)p+=(p?'L':'M')+x+' '+y(x,g).toFixed(1);return p},o=k%2?1:-1;
+for(const g of[-o,o])s+=`<path d="${seg(g)}" fill="none" stroke="${K}" stroke-width="28"/><path d="${seg(g)}" fill="none" stroke="${g>0?P:B}" stroke-width="16"/>`}
+return s+T(300,'Alternate which strand goes over')}
+const SW=[
+svg(leaf(100,'none',B,2)+leaf(300,'none',B,8)+`<path d="M420 100Q500 -20 580 70Q500 24 420 100Z" fill="${B}"/>`+T(100,'All one weight')+T(300,'Bold outline')+T(500,'Press, then lift'),'Leaf in one line weight, leaf with bold outline, tapered stroke'),
+svg(hatch(),'Three ways to shade from dark to light'),
+svg(`<rect x="150" y="2" width="120" height="122" fill="${B}"/>`+leaf(210,K,B,0)+leaf(390,B,K,0)+T(210,'Black on white')+T(390,'White on black'),'The same leaf printed positive and negative'),
+svg(knot(),'Two strands crossing, alternating over and under'),
+svg(['Block','Print'].map((t,i)=>`<g transform="translate(${i?400:200} 0) scale(${i?1:-1} 1)"><rect x="-55" y="4" width="110" height="116" fill="${i?B:P}"/><path d="M10 18a44 44 0 1 0 30 72a36 36 0 1 1-30-72z" fill="${K}"/></g>`).join('')+T(200,'Block, mirrored')+T(400,'Print'),'A crescent on the block and the reversed print')];

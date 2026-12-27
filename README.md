@@ -1,9 +1,15 @@
 # 31 nights of ink
 
-A small web app with 31 ink drawing prompts: witchy, nature, tattoo and Norse. Each has three steps to copy and a few stories to borrow.
+A drawing challenge that lives on the phone: 31 prompts, three step pictures each, stories to borrow, and a block to carve.
 
-- No build step. `index.html` is the whole app, and `art/` holds the pictures.
-- Progress is kept in the browser on each device. There is no login or database.
-- Works offline after the first visit. When you change a picture, raise `VERSION` in `sw.js`.
+Plain HTML, CSS and JavaScript. No build step, no login. Vercel serves the folder as it is.
 
-To deploy on Vercel, import the repo and choose "Other" as the framework.
+- `index.html`, `app.css`, `app.js`: the app
+- `data.js`: prompts, captions, stories, sources
+- `art/`: step pictures (`1a` shapes, `1b` outline, `1c` print) and the story picture sheet
+- `t/`: small versions for the wall
+- `sw.js`: offline copy. Raise `VERSION` when a picture or font changes.
+
+Progress, photos and the carved block are stored on the phone only.
+
+There are nine hidden things. Don't read `app.js` if you want to find them yourself.
