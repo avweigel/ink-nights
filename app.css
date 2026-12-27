@@ -164,6 +164,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 .lab{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:8px;margin-bottom:10px}
 
 /* More */
+#backup{background:var(--low);border-radius:6px;padding:2px 16px 18px;margin-top:30px}#backup h2{margin-top:16px}#backup .btn{width:100%;margin-top:14px}#backup .row{margin-top:14px}
 .inks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .inks button{font-size:13px;line-height:1.2;font-weight:400;display:grid;gap:6px;justify-items:center;align-content:start}
 .inks i{width:100%;max-width:62px;aspect-ratio:1;border-radius:50%;background:linear-gradient(115deg,var(--a) 50%,var(--b) 50.5%);box-shadow:0 0 0 2px var(--ink);display:grid;place-items:center;font:700 22px Almendra,serif}

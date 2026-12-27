@@ -5,8 +5,9 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Saved on this phone ---------- */
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-let saveOK=true;
-const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(saveOK)toast("This browser isn't letting me save your progress.");saveOK=false}};
+// The backup in sync.js listens here.
+let saveOK=true,onSave=()=>{},onPhoto=()=>{};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(saveOK)toast("This browser isn't letting me save your progress.");saveOK=false}onSave()};
 const done=new Set(load('ink-nights',[]).filter(n=>n>=1&&n<=31));
 const UI=Object.assign({ink:'',short:false,secrets:[],kept:[],wall:'go',mins:15,timer:true,raw:false},load('ink-nights-ui',{}));
 const keepUI=()=>save('ink-nights-ui',UI);
@@ -94,9 +95,9 @@ ${seg('short',[[false,'Full version'],[true,'Short version']],UI.short,'mini')}<
 page()}
 function page(){const p=pages[cur],e=$('#page');if(!e)return;
 e.innerHTML=p?`<div class="pr tint photo ${UI.raw?'raw':''}"><img src="${p}" alt="Your drawing for night ${cur}"></div>${seg('raw',[[false,'Match the ink'],[true,'As it is']],UI.raw)}<div class="row"><label class="tool"><input type="file" accept="image/*" data-photo>Change photo</label><button class="tool" data-do="unphoto">Remove</button></div>`
-:`<label class="drop"><input type="file" accept="image/*" data-photo>${ic('cam')}<b>Add a photo of your drawing</b><span>It goes up on your wall and stays on this phone.</span></label>`}
+:`<label class="drop"><input type="file" accept="image/*" data-photo>${ic('cam')}<b>Add a photo of your drawing</b><span>It goes up on your wall.${window.backedUp?.()?'':' Sign in under More to back it up.'}</span></label>`}
 async function addPhoto(f){try{const u=URL.createObjectURL(f),im=new Image;im.src=u;await im.decode();const k=Math.min(1,1100/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-const s=c.toDataURL('image/jpeg',.84);pages[cur]=s;page();try{await store('readwrite',o=>o.put(s,cur));if(!done.has(cur))finish(cur);else toast('It’s up on your wall.')}catch(e){toast("I couldn't save that photo on this phone.")}}catch(e){toast("I couldn't open that picture. Try a JPEG or a screenshot.")}}
+const s=c.toDataURL('image/jpeg',.84);pages[cur]=s;page();try{await store('readwrite',o=>o.put(s,cur));onPhoto(cur);if(!done.has(cur))finish(cur);else toast('It’s up on your wall.')}catch(e){toast("I couldn't save that photo on this phone.")}}catch(e){toast("I couldn't open that picture. Try a JPEG or a screenshot.")}}
 const CHEER=['One more in the dark.','The forest approves.','Good. Date it and keep it.','Odin gave an eye for less.','Ink on paper. That’s the whole trick.','The ravens will hear of this.'];
 async function finish(id){done.add(id);save('ink-nights',[...done]);skipped.delete(id);
 if($('#desk').open)closeDesk();go('tonight',id);const a=$('#v-tonight .art');scrollTo({top:Math.max(0,a.getBoundingClientRect().top+scrollY-70),behavior:calm?'auto':'smooth'});
@@ -201,13 +202,14 @@ else if(id===28&&y>25){show(`<div class="dark" style="opacity:1;background:color
 /* ---------- More ---------- */
 const fold2=(t,h)=>`<details class="fold"><summary>${t}</summary><div>${h}</div></details>`;
 function more(){const c=UI.secrets.length;$('#v-more').innerHTML=`<h2 class="s" style="margin-top:8px">Ink color</h2><div class="inks">${INKS.map(i=>{const u=unlocked(i);return`<button data-ink-pick="${i[0]}" ${u?'':'data-locked="1"'} aria-pressed="${UI.ink===i[0]}"><i style="--a:${i[2]==='linear'?'#93d9b8':i[2]};--b:${i[3]};${i[2]==='linear'&&u?'background:linear-gradient(115deg,#9af0b4,#a9b4ee 50%,#143a40 50.500%)':''}${u?'':'filter:grayscale(1) brightness(.6)'}">${u?'':'?'}</i>${u?i[1]:'Hidden'}</button>`}).join('')}</div>
+<div id="backup"></div>
 <h2 class="s">Nine hidden things</h2><p style="margin-bottom:14px">${c>8?'You found them all.':`${c?`${c} found so far.`:'None found yet.'} Most of them are inside the finished prints, so touch things.`}</p><ul class="secrets">${SECRETS.map(([k,n,h,id])=>UI.secrets.includes(k)?`<li><div class="pr"><img src="t/${id}c.webp" alt=""></div><p><b class="k">${n}</b><br>${k==='hati'?'The moon at the top of the page':`Night ${id}, ${D[id-1].t}`}</p></li>`:`<li><div class="pr no">?</div><p>${h}</p></li>`).join('')}</ul>
 <h2 class="s">The rest</h2>
 ${fold2('How it works','<ul><li>15 to 20 minutes a page, on whichever nights you like. Three or four a week is plenty.</li><li>Skip as many days as you want. Nothing is dated, so the next drawing waits for you.</li><li>Stuck on a blank page? Copy step 1. That already counts as starting.</li><li>Tired? Switch to the short version.</li><li>Not in the mood for a prompt? Tap Show me another. It stays on the list.</li><li>The finished prints show where to aim, not what to match. Skip the black background if you like.</li><li>Date every page and keep the bad ones.</li></ul>')}
 ${fold2('What you need','<ul><li>An A5 sketchbook, any smooth paper.</li><li>A 0.3 and a 0.8 fineliner.</li><li>A black brush pen for solid areas.</li><li>A pencil for loose layout. No carving tools yet.</li></ul>')}
 ${fold2('The tools','<ul><li><b>Grid</b> splits the picture in thirds. Draw the same light lines on your page and copy one square at a time.</li><li><b>Flip</b> mirrors the picture. Mistakes jump out in a mirror, and prints come out reversed anyway.</li><li><b>Swipe</b> the picture to move between shapes, outline and print.</li><li><b>The candle</b> is your timer. Set it with plus and minus on the drawing screen, from 1 minute to 2 hours. Tap the candle to pause.</li><li><b>The lamp</b> gives you an idea to work in.</li><li><b>The moon</b> at the top fills as you draw. Tap it for the real one.</li></ul>')}
 ${fold2('About the stories','<p>Linked names go to a page that backs up the fact. Old texts such as the Prose Edda are named without a link. Facts with no source are widely known but were not looked up one by one.</p>')}
-${fold2('After night 31','<p>You’ll have one finished design, already in solid black and white and already mirrored. That is the point to buy a lino kit: a small soft block, a V gouge, a U gouge, a roller, and black block ink.</p>')}`}
+${fold2('After night 31','<p>You’ll have one finished design, already in solid black and white and already mirrored. That is the point to buy a lino kit: a small soft block, a V gouge, a U gouge, a roller, and black block ink.</p>')}`;window.paintBackup?.()}
 
 /* ---------- Getting around ---------- */
 const TABS=[['tonight','Tonight','moon','31 nights<br>of ink'],['prints','Prints','wall','The wall'],['stories','Stories','book','Stories<br>to borrow'],['carve','Carve','gouge','The block'],['more','More','key','Odds<br>and ends']];
@@ -229,7 +231,7 @@ idea(){const w=WORK[cur];toast(w[ideaAt++%w.length],5500)},
 undoCut(){if($('.sheet'))putAway();if(undoAll){strokes=undoAll;undoAll=null}else strokes.pop();paintBlock();save('ink-nights-block',strokes);$('#hint').style.opacity=strokes.length?0:1},
 fresh(){if(!strokes.length)return;putAway();undoAll=strokes;strokes=[];paintBlock();save('ink-nights-block',strokes);$('#hint').style.opacity=1;toast('Fresh block. Undo brings the old one back.')},
 ghost(){ghost=!ghost;$('.ghost').hidden=!ghost;$('[data-do=ghost]').setAttribute('aria-pressed',ghost)},
-async unphoto(){delete pages[cur];page();try{await store('readwrite',o=>o.delete(cur))}catch(e){}}};
+async unphoto(){const n=cur;delete pages[n];page();onPhoto(n);try{await store('readwrite',o=>o.delete(n))}catch(e){}}};
 const SEG={step:(v,b)=>setStep(b.closest('.desk,#v-tonight'),+v),short(v){UI.short=v==='true';keepUI();$('#sayit').textContent=words(D[cur-1])},wall(v){UI.wall=v;keepUI();const y=scrollY;wall();scrollTo(0,y);if(v==='mine'&&!Object.keys(pages).length)toast('Add a photo on any night and it hangs here.')},raw(v){UI.raw=v==='true';keepUI();page()},tool:v=>tool=v,fold:v=>fold=+v};
 document.addEventListener('click',e=>{let b;const t=e.target;
 if(b=t.closest('[data-seg]')){press(b.dataset.seg,b.dataset.v,b.closest('.seg'));SEG[b.dataset.seg](b.dataset.v,b)}
@@ -242,6 +244,6 @@ document.addEventListener('change',e=>{if(e.target.matches('[data-photo]')&&e.ta
 document.addEventListener('keydown',e=>{if(view!=='tonight'||e.target.matches('input')||!/^Arrow(Left|Right)$/.test(e.key))return;const r=$('#desk').open?$('.desk'):$('#v-tonight');setStep(r,+$('.art',r).dataset.step+(e.key==='ArrowRight'?1:-1))});
 
 history.scrollRestoration='manual';
-applyInk();drawMoon();show();loadPages().then(()=>{if(view==='tonight')page();else if(view==='prints')wall()});
+applyInk();drawMoon();show();const photosReady=loadPages().then(()=>{if(view==='tonight')page();else if(view==='prints')wall()});
 navigator.storage?.persist?.();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');

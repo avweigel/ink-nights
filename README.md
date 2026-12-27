@@ -10,6 +10,6 @@ Plain HTML, CSS and JavaScript. No build step, no login. Vercel serves the folde
 - `t/`: small versions for the wall
 - `sw.js`: offline copy. Raise `VERSION` when a picture or font changes.
 
-Progress, photos and the carved block are stored on the phone only.
+Everything is stored on the phone first. Signing in under More adds a backup in Supabase (`sync.js`): table `ink_items`, function `ink_sync` and the private bucket `ink-pages` in the data-hub project. The key in `sync.js` is the public one.
 
 There are nine hidden things. Don't read `app.js` if you want to find them yourself.
