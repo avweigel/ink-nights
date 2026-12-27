@@ -8,7 +8,7 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 let saveOK=true;
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(saveOK)toast("This browser isn't letting me save your progress.");saveOK=false}};
 const done=new Set(load('ink-nights',[]).filter(n=>n>=1&&n<=31));
-const UI=Object.assign({ink:'',short:false,secrets:[],kept:[],wall:'go',mins:15,raw:false},load('ink-nights-ui',{}));
+const UI=Object.assign({ink:'',short:false,secrets:[],kept:[],wall:'go',mins:15,timer:true,raw:false},load('ink-nights-ui',{}));
 const keepUI=()=>save('ink-nights-ui',UI);
 // Photos of her own pages, kept in the phone's database because they are big.
 const db=new Promise(r=>{try{const q=indexedDB.open('ink-pages',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
@@ -27,11 +27,11 @@ pen:'<path d="M3 24l2-8L18 3l6 6L11 22zM6 19l2 2 2-1-3-3z" fill-rule="evenodd"/>
 cam:'<path fill-rule="evenodd" d="M9 5l2-3h6l2 3h5v18H3V5zm5 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/>'};
 const ic=n=>`<svg viewBox="0 0 27 27" aria-hidden="true">${I[n]}</svg>`;
 const st=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const S={l:st('M15 4l-8 8 8 8'),r:st('M9 4l8 8-8 8'),x:st('M5 5l14 14M19 5L5 19'),grid:st('M9 3v18M15 3v18M3 9h18M3 15h18'),flip:st('M12 2v20M8 6v12L3 18zM16 6v12l5 0z'),zoom:st('M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l6 6M10 7v6M7 10h6'),check:st('M4 13l5 5L20 6'),star:st('M12 2l2.400 7.600L22 12l-7.600 2.400L12 22l-2.400-7.600L2 12l7.600-2.400z')};
+const S={l:st('M15 4l-8 8 8 8'),r:st('M9 4l8 8-8 8'),x:st('M5 5l14 14M19 5L5 19'),minus:st('M5 12h14'),plus:st('M5 12h14M12 5v14'),idea:st('M9 21h6M9 18h6c0-3 3-5 3-9a6 6 0 1 0-12 0c0 4 3 6 3 9z'),grid:st('M9 3v18M15 3v18M3 9h18M3 15h18'),flip:st('M12 2v20M8 6v12L3 18zM16 6v12l5 0z'),zoom:st('M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l6 6M10 7v6M7 10h6'),check:st('M4 13l5 5L20 6'),star:st('M12 2l2.400 7.600L22 12l-7.600 2.400L12 22l-2.400-7.600L2 12l7.600-2.400z')};
 let tt;const toast=(t,ms=3200)=>{const e=$('#toast');($('#desk').open?$('#desk'):document.body).append(e);e.textContent=t;requestAnimationFrame(()=>e.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms)};
 const seg=(name,opts,val,cls='')=>`<div class="seg ${cls}" role="group" aria-label="${name}">${opts.map(([v,l])=>`<button data-seg="${name}" data-v="${v}" aria-pressed="${String(v)===String(val)}">${l}</button>`).join('')}</div>`;
 const press=(name,v,r=document)=>$$(`[data-seg="${name}"]`,r).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
-const spr=n=>`<span class="ico" style="--x:${n%8/7*100}%;--y:${Math.floor(n/8)/8*100}%"></span>`;
+const spr=n=>`<span class="ico" style="--x:${n%8/7*100}%;--y:${Math.floor(n/8)/16*100}%"></span>`;
 const TALES=Object.entries(BITS).flatMap(([id,l])=>l.map(([n,k,t,s,u])=>({id:+id,n,k,t,s,u}))),tale=n=>TALES.find(t=>t.n===n);
 const src=t=>t.s?(t.u?`<a href="${t.u}" target="_blank" rel="noopener">${t.s}</a>`:t.s):'';
 const star=n=>`<button class="round keep" data-keep="${n}" aria-label="Keep this story" aria-pressed="${UI.kept.includes(n)}">${S.star}</button>`;
@@ -79,7 +79,7 @@ else if(Math.abs(dx)<9&&Math.abs(dy)<9&&!e.target.closest('.stamp')){const b=a.g
 let cur=1;const skipped=new Set();
 const nextUp=()=>{const l=D.filter(d=>!done.has(d.id));let d=l.find(d=>!skipped.has(d.id));if(!d&&l.length){skipped.clear();d=l[0]}return d?d.id:0};
 const actions=id=>done.has(id)?`${done.size<31?`<button class="btn go" data-do="next">Next drawing</button>`:`<button class="btn go" data-do="carve">All 31 drawn. Go carve one</button>`}<button class="btn" data-do="desk">Draw it again</button><button class="btn" data-do="undo">Not drawn yet</button>`
-:`<button class="btn go" data-do="desk">${ic('pen')}Start drawing</button><button class="btn" data-do="drew">I drew it</button><button class="btn" data-do="another">Show me another</button>`;
+:`<button class="btn go" data-do="desk">${ic('pen')}Start drawing${UI.timer?`, ${UI.mins} min`:''}</button><button class="btn" data-do="drew">I drew it</button><button class="btn" data-do="another">Show me another</button>`;
 const words=d=>UI.short?d.q:d.x;
 function tonight(id){cur=id;const d=D[id-1];
 $('#v-tonight').innerHTML=`<div class="head"><button class="round" data-do="prev" aria-label="Previous drawing">${S.l}</button><div><p>${W[d.w][0]}, night ${id} of 31</p><h2>${d.t}</h2></div><button class="round" data-do="fwd" aria-label="Following drawing">${S.r}</button></div>
@@ -87,8 +87,8 @@ ${big(id)}<div style="margin-top:12px">${seg('step',STEPS,2)}</div>
 <div class="under"><p class="cap">${ART[id-1][2]}</p><button class="tool" data-tog="gridon" aria-pressed="false">${S.grid}Grid</button><button class="tool" data-tog="flip" aria-pressed="false">${S.flip}Flip</button></div>
 ${seg('short',[[false,'Full version'],[true,'Short version']],UI.short,'mini')}<p id="sayit">${words(d)}</p>
 <div class="act">${actions(id)}</div>
-<h2 class="s">Stories to borrow</h2><div class="rail">${TALES.filter(t=>t.id===id).map(t=>`<article class="tale"><div class="top">${spr(t.n)}${star(t.n)}</div><p><span class="k">${t.k}.</span> ${t.t}</p>${t.s?`<p class="src">${src(t)}</p>`:''}</article>`).join('')}</div>
-<p class="work"><b>Work it in:</b> ${WORK[id]}</p>
+<h2 class="s">Stories to borrow</h2><p class="hintline">${BITS[id].length} for this one. Swipe through them.</p><div class="rail">${TALES.filter(t=>t.id===id).map(t=>`<article class="tale"><div class="top">${spr(t.n)}${star(t.n)}</div><p><span class="k">${t.k}.</span> ${t.t}</p>${t.s?`<p class="src">${src(t)}</p>`:''}</article>`).join('')}</div>
+<div class="work"><h3>Work it in</h3><ul>${WORK[id].map(w=>`<li>${w}</li>`).join('')}</ul></div>
 <h2 class="s">Your page</h2><div class="page" id="page"></div>
 <h2 class="s">More to look at</h2><a class="btn" style="width:100%;text-decoration:none" href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=${encodeURIComponent(FIND[id-1])}" target="_blank" rel="noopener">Photos and old prints</a>`;
 page()}
@@ -112,7 +112,7 @@ function tile(d){const on=done.has(d.id),mine=UI.wall==='mine'&&pages[d.id],full
 return`<a class="tile ${on?'on':''}" href="#night-${d.id}"><div class="pr ${mine?`tint photo ${UI.raw?'raw':''}`:full?'':'tint line'}"><img src="${mine||`t/${d.id}${full?'c':'b'}.webp`}" loading="lazy" alt="">${on?`<i>${S.check}</i>`:''}</div>${d.id}. ${d.t}${on?'<span style="position:absolute;clip-path:inset(50%)">, drawn</span>':''}</a>`}
 
 /* ---------- Stories ---------- */
-const KIND={norse:['Norse','Viking Age','Runes','Gotland','Bronze Age'],nature:['Nature','Deep time'],sweden:['Swedish','Sweden','Finland','Nordic','Close to home'],world:['Egypt','Japan','Greece','Aztec','Irish','Mexico','The name','Shared charm'],lore:['Folklore','Myth check','Craft']};
+const KIND={norse:['Norse','Viking Age','Runes','Gotland','Bronze Age'],nature:['Nature','Deep time'],sweden:['Swedish','Sweden','Finland','Nordic','Norway','Close to home'],world:['Egypt','Japan','Greece','Aztec','Irish','Mexico','The name','Shared charm','Many places','Turkey','Carthage','Pacific Northwest','Medieval','England','Italy'],lore:['Folklore','Myth check','Craft','Puzzle']};
 const FILT=[['all','All'],['norse','Norse'],['nature','Nature'],['sweden','The North'],['world','Elsewhere'],['lore','Lore and craft'],['kept','Kept']];
 let filt='all',dealt=null;
 const BACK=(()=>{let s='';for(let a=0;a<360;a+=7.5)s+=`<path d="M150 182L${(150+190*Math.cos(a*Math.PI/180)).toFixed(1)} ${(182+230*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke-width="${a%15?1:2.4}"/>`;let l='';for(let i=0;i<8;i++){const y=60+i*34;l+=`<path d="M24 ${y}q14-12 14-26q-15 6-14 26zM276 ${y}q-14-12-14-26q15 6 14 26z"/>`}
@@ -161,18 +161,23 @@ function savePrint(){sheetCanvas.toBlob(async b=>{const f=new File([b],'my-print
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)})}
 
 /* ---------- Drawing desk: big picture and a candle ---------- */
-let endAt=0,left=0,tick,lock;
+let endAt=0,left=0,tick,lock,ideaAt=0;
+if(!UI.mins){UI.mins=15;UI.timer=false}
+const total=()=>UI.timer?UI.mins*60:0;
+// Changing the time while it burns adds or removes minutes, it doesn't start over.
+function setMins(d){const was=UI.mins;UI.timer=true;UI.mins=Math.max(1,Math.min(120,d>0?(was<5?was+1:was-was%5+5):(was<=5?was-1:was-(was%5||5))));keepUI();const s=endAt?(endAt-Date.now())/1000:left;
+if(endAt||left)left=Math.max(5,s+(UI.mins-was)*60);else left=total();if(endAt)endAt=Date.now()+left*1000;else if(!$('#desk').dataset.paused)light(left);burn()}
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 function openDesk(){const d=D[cur-1];$('#desk').innerHTML=`<div class="desk"><div class="row" style="flex-wrap:nowrap"><button class="round" data-do="closeDesk" aria-label="Close">${S.x}</button><h2>${d.t}</h2><span class="round"></span></div>
-<div class="stage">${big(cur,0)}</div>${seg('step',STEPS,0)}<div class="under" style="margin:0"><p class="cap">${ART[cur-1][0]}</p><button class="tool" data-tog="gridon" aria-pressed="false" aria-label="Grid">${S.grid}</button><button class="tool" data-tog="flip" aria-pressed="false" aria-label="Flip">${S.flip}</button><button class="tool" data-tog="zoom" aria-pressed="false" aria-label="Zoom in">${S.zoom}</button></div>
-<div class="burn"><button data-do="candle" aria-label="Pause or light the candle"><svg viewBox="0 0 58 104"><path d="M8 96h42l-6 7H14z" fill="var(--p)"/><rect id="wax" x="18" width="22" fill="var(--p)"/><g id="fl"><path d="M29 0v-6" stroke="var(--bone)" stroke-width="2"/><path class="flame" d="M29-4c-8-6-6-12 0-22c6 10 8 16 0 22z" fill="var(--bone)"/></g></svg></button><div class="r"><b id="clock" role="timer"></b>${seg('mins',[[0,'No timer'],[5,'5'],[15,'15'],[25,'25 min']],UI.mins)}</div></div>
+<div class="stage">${big(cur,0)}</div>${seg('step',STEPS,0)}<div class="under" style="margin:0"><p class="cap">${ART[cur-1][0]}</p><button class="tool" data-tog="gridon" aria-pressed="false" aria-label="Grid">${S.grid}</button><button class="tool" data-tog="flip" aria-pressed="false" aria-label="Flip">${S.flip}</button><button class="tool" data-tog="zoom" aria-pressed="false" aria-label="Zoom in">${S.zoom}</button><button class="tool" data-do="idea" aria-label="Give me an idea">${S.idea}</button></div>
+<div class="burn"><button data-do="candle" aria-label="Pause or light the candle"><svg viewBox="0 0 58 104"><path d="M8 96h42l-6 7H14z" fill="var(--p)"/><rect id="wax" x="18" width="22" fill="var(--p)"/><g id="fl"><path d="M29 0v-6" stroke="var(--bone)" stroke-width="2"/><path class="flame" d="M29-4c-8-6-6-12 0-22c6 10 8 16 0 22z" fill="var(--bone)"/></g></svg></button><div class="r"><b id="clock" role="timer"></b><div class="step"><button class="round" data-do="less" aria-label="Less time">${S.minus}</button><b id="mins"></b><button class="round" data-do="more" aria-label="More time">${S.plus}</button><button class="tool" data-do="timer" id="tmr"></button></div></div></div>
 <button class="btn go" data-do="drew">I drew it</button></div>`;$('.stamp',$('#desk'))?.remove();
-$('#desk').showModal();document.documentElement.style.overflow='hidden';light(UI.mins*60);try{navigator.wakeLock?.request('screen').then(l=>{lock=l;if(!$('#desk').open)l.release()},()=>{})}catch(e){}}
-function light(s){left=s;endAt=s?Date.now()+s*1000:0;clearInterval(tick);tick=setInterval(burn,500);burn()}
-function burn(){const s=endAt?Math.max(0,(endAt-Date.now())/1000):left,t=UI.mins*60;if(!$('#wax'))return;const h=t?8+44*s/t:52;$('#wax').setAttribute('y',96-h);$('#wax').setAttribute('height',h);$('#fl').setAttribute('transform',`translate(0 ${96-h})`);
+$('#desk').showModal();document.documentElement.style.overflow='hidden';light(total());try{navigator.wakeLock?.request('screen').then(l=>{lock=l;if(!$('#desk').open)l.release()},()=>{})}catch(e){}}
+function light(s){delete $('#desk').dataset.paused;left=s;endAt=s?Date.now()+s*1000:0;clearInterval(tick);tick=setInterval(burn,500);burn()}
+function burn(){const s=endAt?Math.max(0,(endAt-Date.now())/1000):left,t=total();if(!$('#wax'))return;const h=t?8+44*Math.min(1,s/t):52;$('#mins').textContent=`${UI.mins} min`;$('#mins').style.opacity=t?1:.45;$('#tmr').textContent=t?'No timer':'Use timer';$('#wax').setAttribute('y',96-h);$('#wax').setAttribute('height',h);$('#fl').setAttribute('transform',`translate(0 ${96-h})`);
 $('.burn').classList.toggle('off',!!t&&!endAt);$('#clock').textContent=!t?'Take as long as you like':endAt?`${mmss(s)} of candle left`:s?`Paused at ${mmss(s)}. Tap the candle to light it.`:'The candle is out. Stop here, or keep going.';
 if(endAt&&s<=0){endAt=0;left=0;toast('The candle is out. That counts as a night.')}}
-function closeDesk(){clearInterval(tick);lock?.release?.();lock=null;document.body.append($('#toast'));$('#desk').close();document.documentElement.style.overflow=''}
+function closeDesk(){clearInterval(tick);lock?.release?.();lock=null;document.body.append($('#toast'));$('#desk').close();document.documentElement.style.overflow='';const a=$('#v-tonight .act');if(a)a.innerHTML=actions(cur)}
 $('#desk').addEventListener('cancel',e=>{e.preventDefault();closeDesk()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#desk').open)navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})});
 
@@ -200,8 +205,8 @@ function more(){const c=UI.secrets.length;$('#v-more').innerHTML=`<h2 class="s" 
 <h2 class="s">The rest</h2>
 ${fold2('How it works','<ul><li>15 to 20 minutes a page, on whichever nights you like. Three or four a week is plenty.</li><li>Skip as many days as you want. Nothing is dated, so the next drawing waits for you.</li><li>Stuck on a blank page? Copy step 1. That already counts as starting.</li><li>Tired? Switch to the short version.</li><li>Not in the mood for a prompt? Tap Show me another. It stays on the list.</li><li>The finished prints show where to aim, not what to match. Skip the black background if you like.</li><li>Date every page and keep the bad ones.</li></ul>')}
 ${fold2('What you need','<ul><li>An A5 sketchbook, any smooth paper.</li><li>A 0.3 and a 0.8 fineliner.</li><li>A black brush pen for solid areas.</li><li>A pencil for loose layout. No carving tools yet.</li></ul>')}
-${fold2('The tools','<ul><li><b>Grid</b> splits the picture in thirds. Draw the same light lines on your page and copy one square at a time.</li><li><b>Flip</b> mirrors the picture. Mistakes jump out in a mirror, and prints come out reversed anyway.</li><li><b>Swipe</b> the picture to move between shapes, outline and print.</li><li><b>The moon</b> at the top fills as you draw. Tap it for the real one.</li></ul>')}
-${fold2('About the stories','<p>Linked names go to where a fact was checked. Old texts such as the Prose Edda are named without a link. Facts with no source are widely known but were not looked up one by one.</p>')}
+${fold2('The tools','<ul><li><b>Grid</b> splits the picture in thirds. Draw the same light lines on your page and copy one square at a time.</li><li><b>Flip</b> mirrors the picture. Mistakes jump out in a mirror, and prints come out reversed anyway.</li><li><b>Swipe</b> the picture to move between shapes, outline and print.</li><li><b>The candle</b> is your timer. Set it with plus and minus on the drawing screen, from 1 minute to 2 hours. Tap the candle to pause.</li><li><b>The lamp</b> gives you an idea to work in.</li><li><b>The moon</b> at the top fills as you draw. Tap it for the real one.</li></ul>')}
+${fold2('About the stories','<p>Linked names go to a page that backs up the fact. Old texts such as the Prose Edda are named without a link. Facts with no source are widely known but were not looked up one by one.</p>')}
 ${fold2('After night 31','<p>You’ll have one finished design, already in solid black and white and already mirrored. That is the point to buy a lino kit: a small soft block, a V gouge, a U gouge, a roller, and black block ink.</p>')}`}
 
 /* ---------- Getting around ---------- */
@@ -218,12 +223,14 @@ const hop=k=>{location.replace(`#night-${(cur-1+k+31)%31+1}`)};
 const DO={prev:()=>hop(-1),fwd:()=>hop(1),desk:openDesk,closeDesk,carve:()=>go('carve'),drew:()=>finish(cur),
 undo(){done.delete(cur);save('ink-nights',[...done]);drawMoon();tonight(cur)},next(){go('tonight',nextUp())},
 another(){skipped.add(cur);let n=nextUp();if(n===cur)n=D.find(d=>!done.has(d.id)&&d.id!==cur)?.id||cur;go('tonight',n)},
-deal,pull,savePrint,putAway,candle(){if(!UI.mins)return;if(endAt){left=(endAt-Date.now())/1000;endAt=0;burn()}else light(left||UI.mins*60)},
+deal,pull,savePrint,putAway,candle(){if(!UI.timer)return;if(endAt){left=(endAt-Date.now())/1000;endAt=0;$('#desk').dataset.paused=1;burn()}else light(left||total())},
+less:()=>setMins(-1),more:()=>setMins(1),timer(){UI.timer=!UI.timer;keepUI();light(total())},
+idea(){const w=WORK[cur];toast(w[ideaAt++%w.length],5500)},
 undoCut(){if($('.sheet'))putAway();if(undoAll){strokes=undoAll;undoAll=null}else strokes.pop();paintBlock();save('ink-nights-block',strokes);$('#hint').style.opacity=strokes.length?0:1},
 fresh(){if(!strokes.length)return;putAway();undoAll=strokes;strokes=[];paintBlock();save('ink-nights-block',strokes);$('#hint').style.opacity=1;toast('Fresh block. Undo brings the old one back.')},
 ghost(){ghost=!ghost;$('.ghost').hidden=!ghost;$('[data-do=ghost]').setAttribute('aria-pressed',ghost)},
 async unphoto(){delete pages[cur];page();try{await store('readwrite',o=>o.delete(cur))}catch(e){}}};
-const SEG={step:(v,b)=>setStep(b.closest('.desk,#v-tonight'),+v),short(v){UI.short=v==='true';keepUI();$('#sayit').textContent=words(D[cur-1])},wall(v){UI.wall=v;keepUI();const y=scrollY;wall();scrollTo(0,y);if(v==='mine'&&!Object.keys(pages).length)toast('Add a photo on any night and it hangs here.')},raw(v){UI.raw=v==='true';keepUI();page()},tool:v=>tool=v,fold:v=>fold=+v,mins(v){UI.mins=+v;keepUI();light(UI.mins*60)}};
+const SEG={step:(v,b)=>setStep(b.closest('.desk,#v-tonight'),+v),short(v){UI.short=v==='true';keepUI();$('#sayit').textContent=words(D[cur-1])},wall(v){UI.wall=v;keepUI();const y=scrollY;wall();scrollTo(0,y);if(v==='mine'&&!Object.keys(pages).length)toast('Add a photo on any night and it hangs here.')},raw(v){UI.raw=v==='true';keepUI();page()},tool:v=>tool=v,fold:v=>fold=+v};
 document.addEventListener('click',e=>{let b;const t=e.target;
 if(b=t.closest('[data-seg]')){press(b.dataset.seg,b.dataset.v,b.closest('.seg'));SEG[b.dataset.seg](b.dataset.v,b)}
 else if(b=t.closest('[data-tog]')){const k=b.dataset.tog,r=b.closest('.desk,#v-tonight'),on=(k==='zoom'?$('.stage',r):$('.art',r)).classList.toggle(k);b.setAttribute('aria-pressed',on);if(k==='zoom'&&on){const s=$('.stage',r);s.scrollTo(s.clientWidth*.6,s.clientWidth*.6)}}

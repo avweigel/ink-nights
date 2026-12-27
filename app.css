@@ -54,7 +54,7 @@ button:active,.btn:active{transform:translateY(1px) scale(.98)}
 .seg{display:flex;background:var(--low);border-radius:6px;padding:4px;position:relative}
 .seg button{flex:1;min-height:44px;font-size:16px;border-radius:4px;transition:background .2s,color .2s}
 .seg [aria-pressed=true]{background:var(--p);color:var(--ink)}
-.tool{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;border-radius:4px;font-size:15px;box-shadow:inset 0 0 0 1px var(--line)}
+.tool{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 12px;flex:none;border-radius:4px;font-size:15px;box-shadow:inset 0 0 0 1px var(--line)}
 .tool svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .tool[aria-pressed=true]{background:var(--p);color:var(--ink)}
 .round{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -98,7 +98,7 @@ h2.s{font-size:27px;color:var(--p);margin:36px 0 12px}
 
 /* Story cards */
 .ico{display:block;background:var(--ink);position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;border-radius:3px}
-.ico::before{content:"";position:absolute;inset:0;background:url(art/bits.webp) var(--x) var(--y)/800% auto}
+.ico::before{content:"";position:absolute;inset:0;background:url(art/bits2.webp) var(--x) var(--y)/800% auto}
 :root[data-ink] .ico::before{filter:grayscale(1) brightness(1.4)}
 :root[data-ink] .ico::after{content:"";position:absolute;inset:0;background:var(--paper);mix-blend-mode:multiply}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scroll-padding:18px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
@@ -107,7 +107,9 @@ h2.s{font-size:27px;color:var(--p);margin:36px 0 12px}
 .src{font-size:14px;opacity:.85;margin-top:auto}.src a{display:inline-block;padding:8px 0}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .keep svg{fill:none;stroke:var(--p);stroke-width:2;transition:fill .2s}.keep[aria-pressed=true] svg{fill:var(--p);animation:pop .3s}
-.work{margin-top:14px;background:var(--p);color:var(--ink);border-radius:4px;padding:14px 16px;font-size:18px;line-height:1.4}
+.work{margin-top:14px;background:var(--p);color:var(--ink);border-radius:4px;padding:14px 16px;font-size:17px;line-height:1.4}.work h3{font-size:23px;margin-bottom:6px}.work ul{padding-left:18px}.work li{margin:7px 0}
+.hintline{margin:-8px 0 12px;font-size:16px}
+.step{display:flex;align-items:center;gap:4px}.step b{min-width:62px;text-align:center;font-size:18px;transition:opacity .2s}.step .round{box-shadow:inset 0 0 0 2px var(--p)}.step .tool{margin-left:auto;white-space:nowrap}
 .page{display:grid;gap:12px}.page .pr{border-radius:3px}.page .pr img{height:auto}
 .pr.raw::after{display:none!important}.pr.raw img{filter:none!important}
 .pr.photo:not(.raw) img{filter:grayscale(1) contrast(2) brightness(1.25)!important}
@@ -198,3 +200,5 @@ dialog[open]{animation:rise .3s}
 .sq i{display:block;aspect-ratio:104/144;background:var(--p);-webkit-mask:url(art/squirrel.webp) center/contain no-repeat;mask:url(art/squirrel.webp) center/contain no-repeat}
 @keyframes climb{0%{top:80%;opacity:0}8%{opacity:1}22%{top:58%;left:49%}30%,62%{top:44%;left:44%;transform:none}64%{transform:scaleX(-1)}85%{top:16%;left:52%;opacity:1}100%{top:4%;left:62%;opacity:0;transform:scaleX(-1)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.fx *{animation:none!important}.fx .lid,.fx .open{transform:none}}
+
+dialog #toast{bottom:auto;top:calc(env(safe-area-inset-top) + 72px)}
