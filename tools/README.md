@@ -3,7 +3,7 @@
 Every picture is drawn by a script, no image files to start from. Run them from inside this folder:
 
 ```
-pip install numpy scipy shapely pillow playwright && playwright install chromium
+pip install numpy scipy shapely pillow opencv-python playwright && playwright install chromium
 python3 art.py      # nights 1 to 7 (its night 5 is an old version)
 python3 hamsa2.py   # night 5, run after art.py
 python3 b1.py       # nights 8 to 14
@@ -13,12 +13,15 @@ python3 bits3.py    # all 224 story pictures, one sheet (uses bits.py and bits2.
 python3 plates.py    # the old plates, p1 to p21
 python3 cabinet.py   # nights 32 to 37
 python3 geometry.py  # nights 38 to 43
+python3 redraw.py    # nights 2, 4, 13, 17, 18 and 20 in the looser hand cut style (run after art, b1 and b2)
 python3 bits4.py     # second story sheet, 86 pictures (run last, it crops the others)
 ```
 
 They write straight into `../art`. Afterward, shrink the `b`, `c` and `p` pictures to 360 px into `../t`, and raise `VERSION` in `../sw.js`.
 
 `lib2.py` holds the shared brushes: hair, ribbon, moon, sky, grass.
+
+`meadow.py` holds the hand cut style: plants that turn white where they cross the dark, wobbly block edges, knife marks for fur. The step 2 outline comes from the same drawing.
 
 `pen.py` holds the plate style: fine pen, dots, figure letters. Geometry stories have no picture file, `../geo.js` draws them.
 
