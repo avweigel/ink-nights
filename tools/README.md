@@ -18,6 +18,8 @@ python3 redraw2.py   # nights 1, 11, 12, 14, 26, 27 and 28 in the same style
 python3 bits4.py     # second story sheet, 86 pictures (run last, it crops the others)
 python3 tarot.py     # nights 44 to 49, the tarot cards
 python3 bits5.py     # third story sheet, tarot close-ups
+python3 flame.py     # nights 50 to 55, the brush pen chapter
+python3 bits6.py     # fourth story sheet, close-ups of 50 to 55
 ```
 
 They write straight into `../art`. Afterward, shrink the `b`, `c` and `p` pictures to 360 px into `../t`, and raise `VERSION` in `../sw.js`.

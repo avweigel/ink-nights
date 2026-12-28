@@ -63,7 +63,7 @@ class Print:
         def noise(k,amp):q=r.normal(0,1,(N//k+3,N//k+3)).astype(np.float32);q=cv2.resize(q,(N,N),interpolation=cv2.INTER_CUBIC);return q*amp
         yy,xx=np.mgrid[0:N,0:N].astype(np.float32);dx=noise(60,1.5)+noise(18,.6);dy=noise(60,1.5)+noise(18,.6);f=cv2.remap(s.I.astype(np.float32),xx+dx,yy+dy,cv2.INTER_LINEAR)
         f=cv2.GaussianBlur(f,(0,0),3.0);grain=cv2.GaussianBlur(r.random((N,N)).astype(np.float32),(0,0),1.3)
-        t=.5+noise(30,.035);f=np.clip((f-t)*3.4+.5,0,1);salt=(grain<.372);f[salt&(f>.9)]=.0;f=cv2.GaussianBlur(f,(0,0),.8);f=cv2.resize(f,(1200,1200),interpolation=cv2.INTER_AREA)[...,None]
+        t=.5+noise(30,.035);f=np.clip((f-t)*3.4+.5,0,1);salt=(grain<.372);f[salt&(f>.9)]=.0 if getattr(s,"salt",1) else f[salt&(f>.9)];f=cv2.GaussianBlur(f,(0,0),.8);f=cv2.resize(f,(1200,1200),interpolation=cv2.INTER_AREA)[...,None]
         im=A(K)*f+A(S)*(1-f);Image.fromarray(im.astype(np.uint8)).save(f'../art/{name}c.webp',quality=86,method=6)
         e=np.zeros((N,N),np.uint8);L=s.L;e[:,1:]|=L[:,1:]!=L[:,:-1];e[1:]|=L[1:]!=L[:-1];e=cv2.dilate(e,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)));v=s.V*255;v=cv2.morphologyEx(v,cv2.MORPH_ERODE,np.ones((2,2),np.uint8))//255
         e=np.maximum(np.maximum(e,s.E).astype(np.float32),v*.8);e=cv2.GaussianBlur(e,(0,0),2);e=np.clip((e-.35)*4,0,1);e=cv2.resize(e,(800,800),interpolation=cv2.INTER_AREA)[...,None];Image.fromarray((A(K)*e+A(S)*(1-e)).astype(np.uint8)).save(f'../art/{name}b.webp',quality=84,method=6)
