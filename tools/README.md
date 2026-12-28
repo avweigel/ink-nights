@@ -20,7 +20,7 @@ python3 tarot.py     # nights 44 to 49, the tarot cards
 python3 bits5.py     # third story sheet, tarot close-ups
 python3 flame.py     # nights 50 to 55, the brush pen chapter
 python3 scenes.py    # nights 8, 29 and 50 as one whole drawing each (run after flame.py)
-python3 cut.py       # nights 4, 17, 26, 44, 45, 47, traced from the engravings in old/ (public domain)
+python3 cut.py       # fourteen nights, traced from the engravings in old/ (public domain)
 python3 border.py    # night 56, the border page (step 2 keeps the middle empty)
 python3 bits6.py     # fourth story sheet, close-ups of 50 to 56
 ```

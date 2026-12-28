@@ -65,7 +65,7 @@ function setInk(k){UI.ink=k;keepUI();applyInk()}
 function applyInk(){const r=document.documentElement;UI.ink?r.dataset.ink=UI.ink:delete r.dataset.ink;$('meta[name=theme-color]').content=getComputedStyle(r).getPropertyValue('--ink').trim();paintBlock();$$('[data-ink-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.inkPick===UI.ink))}
 
 /* ---------- The big picture: three layers, swipe or tap ---------- */
-const layer=id=>UI.plate&&id in PLATES?'p':UI.lino&&id in LINO?'l':'c',isPlate=id=>layer(id)==='p',cap=(id,s)=>s===2&&layer(id)!=='c'?layer(id)==='p'?PLATES[id]:LINO[id][0]:ART[id-1][s];
+const rough=id=>id in LINO&&!!LINO[id][0],layer=id=>UI.plate&&id in PLATES?'p':UI.lino&&rough(id)?'l':'c',isPlate=id=>layer(id)==='p',cap=(id,s)=>s===2&&layer(id)!=='c'?layer(id)==='p'?PLATES[id]:LINO[id][0]:ART[id-1][s];
 const big=(id,step=2)=>`<div class="art " data-id="${id}" data-step="${step}"><div class="pr">${[...'abc'].map((k,i)=>`<img src="art/${id}${i===2?layer(id):k}.webp" alt="${i===step?`${D[id-1].t}, ${['basic shapes','outline','finished print'][i]}`:''}">`).join('')}${geoOn(id)}</div><div class="fx"></div><div class="grid"></div>${done.has(id)?'<div class="stamp">Drawn</div>':''}</div>`;
 const STEPS=[[0,'1. Shapes'],[1,'2. Outline'],[2,'3. Finished']];
 function setStep(root,s){const a=$('.art',root);s=Math.max(0,Math.min(2,s));a.dataset.step=s;a.classList.remove('pull');$('.brayer',a)?.remove();$('.fx',a).innerHTML='';
@@ -92,7 +92,7 @@ const LAY=['Flowing lines','Solid black','Over the edge'],words=d=>UI.short?d.q:
 function tonight(id){cur=id;const d=D[id-1];
 $('#v-tonight').innerHTML=`<div class="head"><button class="round" data-do="prev" aria-label="Previous drawing">${S.l}</button><div><p>${W[d.w][0]}, ${id<32?`night ${id} of 31`:'extra night'}</p><h2>${d.t}</h2></div><button class="round" data-do="fwd" aria-label="Following drawing">${S.r}</button></div>
 ${big(id)}<div style="margin-top:12px">${seg('step',STEPS,2)}</div>
-${id in PLATES||id in LINO?`<div style="margin-top:8px">${seg('look',[['wood',id in LINO?'Flowing lines':'Woodcut'],...id in LINO?[['lino','Lino cut']]:[],...id in PLATES?[['plate','Old plate']]:[]],{c:'wood',l:'lino',p:'plate'}[layer(id)])}</div>`:''}
+${id in PLATES||rough(id)?`<div style="margin-top:8px">${seg('look',[['wood',id in LINO?'Flowing lines':'Woodcut'],...rough(id)?[['lino','Lino cut']]:[],...id in PLATES?[['plate','Old plate']]:[]],{c:'wood',l:'lino',p:'plate'}[layer(id)])}</div>`:''}
 <p class="cap">${cap(id,2)}</p>${id in LINO?`<p class="from"><a href="${LINO[id][2]}" target="_blank" rel="noopener">${LINO[id][1]}</a></p>`:''}<div class="under tools">${geoBtn(id)}<button class="tool" data-tog="gridon" aria-pressed="false">${S.grid}Grid</button><button class="tool" data-tog="flip" aria-pressed="false">${S.flip}Flip</button></div>
 ${seg('short',[[false,'Full version'],[true,'Short version']],UI.short,'mini')}<p id="sayit">${words(d)}</p>
 <div class="act">${actions(id)}</div>
@@ -208,7 +208,7 @@ else if(id===15&&near(x,y,65,58,18)){show(vb('<g class="open" fill="var(--p)"><e
 else if(id===19){if($('.dark',f)){f.innerHTML='';toast('Lit again.');return}clearTimeout(fxT);f.innerHTML=`<div class="dark"></div>${vb('<ellipse cx="50" cy="38" rx="8" ry="14" fill="var(--ink)"/><path d="M50 51v-3" stroke="var(--p)" stroke-width=".7"/><circle cx="50" cy="47.800" r=".7" fill="#e8784f"/>')}`;found('candle','Out. Tap to light it again.')}
 else if(id===21&&(near(x,y,37.5,49,11)||near(x,y,62.5,49,11))){let s='';for(const c of[37.5,62.5])for(let i=0;i<9;i++){const u=c+(Math.random()-.5)*11,v=49+(Math.random()-.5)*11,r=i?.3+Math.random()*.9:2.6;s+=`<path d="M${u} ${v-r*1.6}L${u+r*.3} ${v-r*.3}L${u+r*1.6} ${v}L${u+r*.3} ${v+r*.3}L${u} ${v+r*1.6}L${u-r*.3} ${v+r*.3}L${u-r*1.6} ${v}L${u-r*.3} ${v-r*.3}Z"/>`}show(vb(`<g class="glow" fill="var(--bone)">${s}</g>`),5000);found('skull','There’s a whole sky in there.')}
 else if(id===27&&x>28&&x<72){show('<span class="sq"><i></i></span>',4600);found('squirrel',pick(GOSSIP))}
-else if(id===28&&y>25){show(`<div class="dark" style="opacity:1;background:color-mix(in srgb,var(--ink) 66%,transparent);animation:fade 4.5s both"></div>${vb('<g class="open" fill="var(--bone)" style="filter:drop-shadow(0 0 2px var(--p))"><path d="M33 43Q38 41 43.500 48Q37 49 33 43Z"/><path d="M66.500 43Q61.500 41 56 48Q62.500 49 66.500 43Z"/></g>')}`,4600);found('wolf','He looked back.')}}
+else if(id===28&&y>25){show(`<div class="dark" style="opacity:1;background:color-mix(in srgb,var(--ink) 66%,transparent);animation:fade 4.5s both"></div>${vb('<g class="open" fill="var(--bone)" style="filter:drop-shadow(0 0 2px var(--p))"><path d="M30 46Q34 42 38.500 45Q34 49 30 46Z"/><path d="M45 45.500Q50 41 57 44.500Q51 49.500 45 45.500Z"/></g>')}`,4600);found('wolf','He looked back.')}}
 
 /* ---------- More ---------- */
 const fold2=(t,h)=>`<details class="fold"><summary>${t}</summary><div>${h}</div></details>`;

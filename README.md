@@ -15,7 +15,7 @@ Open the link in Safari, tap Share, then Add to Home Screen. Open it once online
 - **Tonight:** one print in three steps (shapes, outline, finished print), with a grid, a mirror flip, a short version, stories to borrow and ideas to work in
 - **One drawing a night:** every prompt is one whole picture, with ideas for flowing lines, solid black, and what goes over the edge
 - **Geometry that fits:** where sacred geometry belongs in a drawing, the figure and how to use it. Everywhere else it stays in the stories.
-- **Lino cut:** six nights are traced from engravings from 1800 to 1895, and also come as a rougher lino cut
+- **Lino cut:** fourteen nights are traced from engravings from 1800 to 1895, and thirteen of them also come as a rougher lino cut
 - **Old plate:** eleven nights also come as a scientific plate in fine line and dots, after old botany and anatomy books
 - **Start drawing:** full screen with zoom, an idea button and a candle timer from 1 minute to 2 hours
 - **Prints:** a wall that fills up as you draw, with room for photos of your own pages

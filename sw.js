@@ -1,9 +1,9 @@
 // Saves the whole app on the phone so it works offline.
 // Change VERSION whenever a picture or font changes, so phones fetch the new ones.
-const VERSION='ink-14';
+const VERSION='ink-15';
 const CODE=['./','app.css','geo.js','data.js','app.js','sync.js','vendor/supabase.js'];
 const FILES=[...CODE,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','art/bits3.webp','art/bits-b1.webp','art/bits-c1.webp','art/bits-d2.webp','art/squirrel.webp',...['almendra','almendra-ext','sans-400','sans-700','sans-ext-400','sans-ext-700'].map(f=>`fonts/${f}.woff2`)];
-for(const n of[4,17,26,44,45,47])FILES.push(`art/${n}l.webp`);
+for(const n of[4,13,17,26,28,44,45,46,47,48,52,53,54])FILES.push(`art/${n}l.webp`);
 for(let n=1;n<=56;n++){for(const k of'abc')FILES.push(`art/${n}${k}.webp`);FILES.push(`t/${n}b.webp`,`t/${n}c.webp`)}
 for(const n of[1,2,4,5,7,9,12,14,16,20,21])FILES.push(`art/${n}p.webp`,`t/${n}p.webp`);
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)))});
