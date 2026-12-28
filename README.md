@@ -4,7 +4,7 @@
 
 A drawing challenge that lives on your phone. 31 prompts in a witchy, Norse, linocut style, for getting back into ink drawing before buying a lino kit, plus twelve extra nights of old science, alchemy and sacred geometry. Nothing is dated, so skip as many nights as you like.
 
-![A print with its geometry, an old plate, Metatron’s cube, the wall and the story cards](docs/screens.webp)
+![A print, an old plate, Metatron’s cube, the wall and the story cards](docs/screens.webp)
 
 ## Put it on your phone
 
@@ -12,12 +12,12 @@ Open the link in Safari, tap Share, then Add to Home Screen. Open it once online
 
 ## What's in it
 
-- **Tonight:** one print in three steps (shapes, outline, finished print), with a grid, a mirror flip, a geometry layer, a short version, stories to borrow and ideas to work in
-- **Geometry:** every night has its own figure (seed of life, Metatron's cube, golden rectangle and so on) laid over the print, and shown line by line with how to draw it
+- **Tonight:** one print in three steps (shapes, outline, finished print), with a grid, a mirror flip, a short version, stories to borrow and ideas to work in
+- **Geometry that fits:** where sacred geometry belongs in a drawing, the figure and how to use it. Everywhere else it stays in the stories.
 - **Old plate:** eleven nights also come as a scientific plate in fine line and dots, after old botany and anatomy books
 - **Start drawing:** full screen with zoom, an idea button and a candle timer from 1 minute to 2 hours
 - **Prints:** a wall that fills up as you draw, with room for photos of your own pages
-- **Stories:** 371 bits of myth, folklore, nature, science history, alchemy, zodiac and geometry, each with its own picture
+- **Stories:** 367 bits of myth, folklore, nature, science history, alchemy, zodiac and geometry, each with its own picture
 - **Carve:** a small lino block to cut with a finger, with symmetry and geometry guides, then print
 - **More:** ink colors, backup, and riddles for nine hidden things. Don't read `app.js` if you want to find them yourself.
 
@@ -44,7 +44,7 @@ Everything is saved on the phone first. Signing in with Google under More also k
 Plain HTML, CSS and JavaScript, no build step. Vercel puts every push to `main` online by itself.
 
 - `index.html`, `app.css`, `app.js`: the app
-- `geo.js`: the sacred geometry figures and where each one sits on each print
+- `geo.js`: the geometry figures, and the nights they belong to
 - `data.js`: prompts, captions, stories with sources, ideas
 - `sync.js`: sign-in and backup
 - `sw.js`: offline copy. Raise `VERSION` when a picture or font changes.

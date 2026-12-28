@@ -85,16 +85,7 @@ def n41():
     c=A([548,520.]);b=.128;N=700;th=np.linspace(0,2*pi*3.6,N);R1=430;rad=lambda t:R1*np.exp(-b*t);fa=pi+.42
     pt=lambda t,f=1.:c+(rad(t)*f)[:,None]*np.c_[np.cos(fa+t),np.sin(fa+t)] if hasattr(t,'__len__') else c+rad(t)*f*A([np.cos(fa+t),np.sin(fa+t)])
     inn=np.exp(-b*2*pi)
-    def gold(g,w,k):
-        ph=(1+5**.5)/2;x,y,W,H=60,216,880,880/ph;L=[[(x,y),(x+W,y),(x+W,y+H),(x,y+H),(x,y)]];sp=[]
-        for i in range(7):
-            s=min(W,H);m=i%4
-            if m==0:L.append([(x+s,y),(x+s,y+H)]);sp+=arc(x+s,y+s,s,s,pi,1.5*pi,20);x+=s;W-=s
-            elif m==1:L.append([(x,y+s),(x+W,y+s)]);sp+=arc(x,y+s,s,s,-pi/2,0,20);y+=s;H-=s
-            elif m==2:L.append([(x+W-s,y),(x+W-s,y+H)]);sp+=arc(x+W-s,y,s,s,0,pi/2,20);W-=s
-            else:L.append([(x,y+H-s),(x+W,y+H-s)]);sp+=arc(x+W,y+H-s,s,s,pi/2,pi,20);H-=s
-        [sgn(g,q,w*.7,k) for q in L];g.ribs([(A(sp),np.full(len(sp),w*1.3))],k)
-    step(41,'a',lambda g:gold(g,7,K))
+    step(41,'a',lambda g:[g.ribs([(pt(th),np.linspace(11,3,N))],K)]+[sgn(g,[c,pt(t)],3,K) for t in np.arange(0,2*pi,pi/4)])
     def body(t0,t1,f=1.,fi=None):t=np.linspace(t0,t1,300);return Polygon(np.vstack([pt(t,f),pt(t,fi or inn)[::-1]])).buffer(0)
     ribs=np.arange(.12,2*pi*3.3,.122)
     def rib(t,k0=.04,k1=.97):
