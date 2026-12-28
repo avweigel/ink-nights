@@ -1,6 +1,6 @@
 // Saves the whole app on the phone so it works offline.
 // Change VERSION whenever a picture or font changes, so phones fetch the new ones.
-const VERSION='ink-12';
+const VERSION='ink-13';
 const CODE=['./','app.css','geo.js','data.js','app.js','sync.js','vendor/supabase.js'];
 const FILES=[...CODE,'manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','art/bits3.webp','art/bits-b1.webp','art/bits-c1.webp','art/bits-d2.webp','art/squirrel.webp',...['almendra','almendra-ext','sans-400','sans-700','sans-ext-400','sans-ext-700'].map(f=>`fonts/${f}.woff2`)];
 for(let n=1;n<=56;n++){for(const k of'abc')FILES.push(`art/${n}${k}.webp`);FILES.push(`t/${n}b.webp`,`t/${n}c.webp`)}
