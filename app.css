@@ -101,7 +101,7 @@ h2.s{font-size:27px;color:var(--p);margin:36px 0 12px}
 .ico::before{content:"";position:absolute;inset:0;background:url(art/bits3.webp) var(--x) var(--y)/800% auto}
 .ico.two::before{background-image:url(art/bits-b1.webp)}
 .ico.three::before{background-image:url(art/bits-c1.webp);background-size:800% 500%}
-.ico.four::before{background-image:url(art/bits-d1.webp);background-size:800% 300%}
+.ico.four::before{background-image:url(art/bits-d2.webp);background-size:800% 400%}
 :root[data-ink] .ico::before{filter:grayscale(1) brightness(1.4)}
 :root[data-ink] .ico::after{content:"";position:absolute;inset:0;background:var(--paper);mix-blend-mode:multiply}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scroll-padding:18px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}

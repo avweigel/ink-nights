@@ -36,6 +36,10 @@ crop('backlight','55c',.34,.33,.32)
 crop('visitor','55c',.3,.12,.4)
 crop('sconce','55c',.36,.6,.28)
 crop('leavewhite','55c',.26,.3,.24)
+crop('firesal','56c',.33,.22,.34)
+crop('regrow','56c',.4,.44,.28)
+crop('borders','56c',.1,.0,.3)
+crop('corners','56c',.1,.8,.2)
 names=list(I);N=8;rows=-(-len(names)//N);z=176;out=[]
 for k in names:
     g=G()
@@ -50,5 +54,5 @@ svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {N*200} {rows*200}" w
 from playwright.sync_api import sync_playwright as PW
 with PW() as p:
     b=p.chromium.launch();q=b.new_page(viewport={'width':N*z,'height':rows*z});q.set_content('<style>body{margin:0}svg{display:block}</style>'+svg);q.wait_for_timeout(700);im=Image.open(io.BytesIO(q.screenshot())).convert('RGB')
-im.save('../art/bits-d1.webp',quality=80,method=6);h=rows*z//2;im.crop((0,0,N*z,h)).save('/tmp/x0.png');im.crop((0,h,N*z,rows*z)).save('/tmp/x1.png')
-import json;json.dump(names,open('bits6.json','w'));print(len(names),rows,os.path.getsize('../art/bits-d1.webp'))
+im.save('../art/bits-d2.webp',quality=80,method=6);h=rows*z//2;im.crop((0,0,N*z,h)).save('/tmp/x0.png');im.crop((0,h,N*z,rows*z)).save('/tmp/x1.png')
+import json;json.dump(names,open('bits6.json','w'));print(len(names),rows,os.path.getsize('../art/bits-d2.webp'))

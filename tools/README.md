@@ -19,7 +19,8 @@ python3 bits4.py     # second story sheet, 86 pictures (run last, it crops the o
 python3 tarot.py     # nights 44 to 49, the tarot cards
 python3 bits5.py     # third story sheet, tarot close-ups
 python3 flame.py     # nights 50 to 55, the brush pen chapter
-python3 bits6.py     # fourth story sheet, close-ups of 50 to 55
+python3 border.py    # night 56, the border page (step 2 keeps the middle empty)
+python3 bits6.py     # fourth story sheet, close-ups of 50 to 56
 ```
 
 They write straight into `../art`. Afterward, shrink the `b`, `c` and `p` pictures to 360 px into `../t`, and raise `VERSION` in `../sw.js`.
