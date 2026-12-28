@@ -16,6 +16,8 @@ python3 geometry.py  # nights 38 to 43
 python3 redraw.py    # nights 2, 4, 13, 17, 18 and 20 in the looser hand cut style (run after art, b1, b2 and b3)
 python3 redraw2.py   # nights 1, 11, 12, 14, 26, 27 and 28 in the same style
 python3 bits4.py     # second story sheet, 86 pictures (run last, it crops the others)
+python3 tarot.py     # nights 44 to 49, the tarot cards
+python3 bits5.py     # third story sheet, tarot close-ups
 ```
 
 They write straight into `../art`. Afterward, shrink the `b`, `c` and `p` pictures to 360 px into `../t`, and raise `VERSION` in `../sw.js`.

@@ -2,7 +2,7 @@
 
 **Open the app: https://ink-nights.vercel.app**
 
-A drawing challenge that lives on your phone. 31 prompts in a witchy, Norse, linocut style, for getting back into ink drawing before buying a lino kit, plus twelve extra nights of old science, alchemy and sacred geometry. Nothing is dated, so skip as many nights as you like.
+A drawing challenge that lives on your phone. 31 prompts in a witchy, Norse, linocut style, for getting back into ink drawing before buying a lino kit, plus eighteen extra nights of old science, alchemy, sacred geometry and tarot. Nothing is dated, so skip as many nights as you like.
 
 ![A print, an old plate, Metatron’s cube, the wall and the story cards](docs/screens.webp)
 
@@ -17,7 +17,7 @@ Open the link in Safari, tap Share, then Add to Home Screen. Open it once online
 - **Old plate:** eleven nights also come as a scientific plate in fine line and dots, after old botany and anatomy books
 - **Start drawing:** full screen with zoom, an idea button and a candle timer from 1 minute to 2 hours
 - **Prints:** a wall that fills up as you draw, with room for photos of your own pages
-- **Stories:** 367 bits of myth, folklore, nature, science history, alchemy, zodiac and geometry, each with its own picture
+- **Stories:** 401 bits of myth, folklore, nature, science history, alchemy, zodiac, tarot and geometry, each with its own picture
 - **Carve:** a small lino block to cut with a finger, with symmetry and geometry guides, then print
 - **More:** ink colors, backup, and riddles for nine hidden things. Don't read `app.js` if you want to find them yourself.
 
@@ -32,6 +32,7 @@ Open the link in Safari, tap Share, then Add to Home Screen. Open it once online
 | Make a print design | 29 Six thumbnails; 30 Full size drawing; 31 Final, mirrored |
 | Extra: The cabinet | 32 Nerve cell; 33 Glass sea creature; 34 Zodiac wheel; 35 Alchemist's flask; 36 Sun and moon; 37 The great comet |
 | Extra: Sacred geometry | 38 Flower moon; 39 Metatron's cube; 40 The pore; 41 Ammonite; 42 Eye between circles; 43 Five solids |
+| Extra: Tarot | 44 The Moon; 45 The Hermit; 46 Death; 47 The Star; 48 The Magician; 49 The Tower |
 
 Old plates: nights 1, 2, 4, 5, 7, 9, 12, 14, 16, 20 and 21.
 
@@ -48,7 +49,7 @@ Plain HTML, CSS and JavaScript, no build step. Vercel puts every push to `main` 
 - `data.js`: prompts, captions, stories with sources, ideas
 - `sync.js`: sign-in and backup
 - `sw.js`: offline copy. Raise `VERSION` when a picture or font changes.
-- `art/`: step pictures (`1a` shapes, `1b` outline, `1c` print, `1p` plate) and the two story picture sheets
+- `art/`: step pictures (`1a` shapes, `1b` outline, `1c` print, `1p` plate) and the three story picture sheets
 - `t/`: small versions for the wall
 - `supabase/`: database setup
 - `tools/`: the scripts that draw every picture
