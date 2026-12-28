@@ -99,6 +99,7 @@ h2.s{font-size:27px;color:var(--p);margin:36px 0 12px}
 /* Story cards */
 .ico{display:block;background:var(--ink);position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;border-radius:3px}
 .ico::before{content:"";position:absolute;inset:0;background:url(art/bits3.webp) var(--x) var(--y)/800% auto}
+.ico.two::before{background-image:url(art/bits-b1.webp)}
 :root[data-ink] .ico::before{filter:grayscale(1) brightness(1.4)}
 :root[data-ink] .ico::after{content:"";position:absolute;inset:0;background:var(--paper);mix-blend-mode:multiply}
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scroll-padding:18px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
@@ -203,3 +204,18 @@ dialog[open]{animation:rise .3s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.fx *{animation:none!important}.fx .lid,.fx .open{transform:none}}
 
 dialog #toast{bottom:auto;top:calc(env(safe-area-inset-top) + 72px)}
+
+/* Sacred geometry: the lines turn dark on light and light on dark */
+.gfig path,.geo path{fill:none;vector-effect:none}
+.geo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:difference;stroke:#a9c0a2;opacity:0;transition:opacity .3s}
+:root[data-ink] .geo{stroke:#fff}
+.art.geoon .geo{opacity:1}
+.art.geoon[data-step="0"] .geo,.art.geoon[data-step="1"] .geo{opacity:.55}
+.gfig{display:block;width:100%;stroke:var(--p);stroke-width:1.5}
+.ico.fig{padding:7%}.ico.fig::before,.ico.fig::after{display:none!important}.ico.fig .gfig{stroke-width:2.2;height:100%}
+.bones{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center}.bones button{padding:6px;background:var(--ink);border-radius:4px}.bones h3{font-size:23px;margin-bottom:4px}.bones p{line-height:1.42}
+.bones .go path{stroke-dasharray:1;stroke-dashoffset:1;animation:trace .7s ease-out forwards;animation-delay:calc(var(--i)*.22s)}
+@keyframes trace{to{stroke-dashoffset:0}}
+.chap h2{display:flex;align-items:center;gap:10px}.chap h2 .gfig{width:34px;flex:none;stroke-width:4}
+.cap{margin-top:6px}.under.tools{margin-top:0}
+#bones{position:absolute;inset:4%;pointer-events:none;mix-blend-mode:difference;opacity:.6}#bones .gfig{stroke:#fff;stroke-width:.7}

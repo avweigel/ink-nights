@@ -10,10 +10,16 @@ python3 b1.py       # nights 8 to 14
 python3 b2.py       # nights 15 to 21
 python3 b3.py       # nights 22 to 31
 python3 bits3.py    # all 224 story pictures, one sheet (uses bits.py and bits2.py)
+python3 plates.py    # the old plates, p1 to p21
+python3 cabinet.py   # nights 32 to 37
+python3 geometry.py  # nights 38 to 43
+python3 bits4.py     # second story sheet, 86 pictures (run last, it crops the others)
 ```
 
-They write straight into `../art`. Afterward, shrink the `b` and `c` pictures to 360 px into `../t`, and raise `VERSION` in `../sw.js`.
+They write straight into `../art`. Afterward, shrink the `b`, `c` and `p` pictures to 360 px into `../t`, and raise `VERSION` in `../sw.js`.
 
 `lib2.py` holds the shared brushes: hair, ribbon, moon, sky, grass.
+
+`pen.py` holds the plate style: fine pen, dots, figure letters. Geometry stories have no picture file, `../geo.js` draws them.
 
 A new story needs a picture function at the end of `bits3.py` and a line in `BITS` in `../data.js`. The first number in that line is the picture's position on the sheet. If the sheet grows past 28 rows, change the 27 in `spr` in `../app.js`, and save the sheet under a new file name.

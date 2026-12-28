@@ -8,7 +8,7 @@ const keepM=()=>{try{localStorage.setItem('ink-nights-sync',JSON.stringify(M))}c
 let cloud=null,me=null,state='',busy=false,again=false,soon,cloudReady=false;
 
 // Everything worth keeping, as a flat list of small items.
-function flat(){const o={};for(let i=1;i<=31;i++)o['n'+i]=done.has(i)?1:0;TALES.forEach(t=>o['k'+t.n]=UI.kept.includes(t.n)?1:0);SECRETS.forEach(s=>o['s:'+s[0]]=UI.secrets.includes(s[0])?1:0);
+function flat(){const o={};for(let i=1;i<=D.length;i++)o['n'+i]=done.has(i)?1:0;TALES.forEach(t=>o['k'+t.n]=UI.kept.includes(t.n)?1:0);SECRETS.forEach(s=>o['s:'+s[0]]=UI.secrets.includes(s[0])?1:0);
 const{kept,secrets,...ui}=UI;o.ui=ui;o.block=strokes;return o}
 const str=o=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,JSON.stringify(v)]));
 let snap=str(flat());

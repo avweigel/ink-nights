@@ -2,9 +2,9 @@
 
 **Open the app: https://ink-nights.vercel.app**
 
-A drawing challenge that lives on your phone. 31 prompts in a witchy, Norse, linocut style, for getting back into ink drawing before buying a lino kit. Nothing is dated, so skip as many nights as you like.
+A drawing challenge that lives on your phone. 31 prompts in a witchy, Norse, linocut style, for getting back into ink drawing before buying a lino kit, plus twelve extra nights of old science, alchemy and sacred geometry. Nothing is dated, so skip as many nights as you like.
 
-![The five tabs: Tonight, Prints, Stories, Carve and More](docs/screens.webp)
+![A print with its geometry, an old plate, Metatron’s cube, the wall and the story cards](docs/screens.webp)
 
 ## Put it on your phone
 
@@ -12,14 +12,16 @@ Open the link in Safari, tap Share, then Add to Home Screen. Open it once online
 
 ## What's in it
 
-- **Tonight:** one print in three steps (shapes, outline, finished print), with a grid, a mirror flip, a short version, stories to borrow and ideas to work in
+- **Tonight:** one print in three steps (shapes, outline, finished print), with a grid, a mirror flip, a geometry layer, a short version, stories to borrow and ideas to work in
+- **Geometry:** every night has its own figure (seed of life, Metatron's cube, golden rectangle and so on) laid over the print, and shown line by line with how to draw it
+- **Old plate:** eleven nights also come as a scientific plate in fine line and dots, after old botany and anatomy books
 - **Start drawing:** full screen with zoom, an idea button and a candle timer from 1 minute to 2 hours
 - **Prints:** a wall that fills up as you draw, with room for photos of your own pages
-- **Stories:** 224 bits of myth, folklore, nature and craft, each with its own picture
-- **Carve:** a small lino block to cut with a finger, then print
+- **Stories:** 371 bits of myth, folklore, nature, science history, alchemy, zodiac and geometry, each with its own picture
+- **Carve:** a small lino block to cut with a finger, with symmetry and geometry guides, then print
 - **More:** ink colors, backup, and riddles for nine hidden things. Don't read `app.js` if you want to find them yourself.
 
-## The 31 nights
+## The nights
 
 | Chapter | Nights |
 | --- | --- |
@@ -28,6 +30,10 @@ Open the link in Safari, tap Share, then Add to Home Screen. Open it once online
 | Black and white | 15 Night window; 16 One leaf, twice; 17 Crow silhouette; 18 Moonlit forest; 19 Candle and smoke; 20 Poison garden; 21 Skull and flowers |
 | Norse and knotwork | 22 Two strand twist; 23 Ring chain; 24 Ribbon beast; 25 Your initials in runes; 26 Two ravens; 27 World tree; 28 Wolf in a frame |
 | Make a print design | 29 Six thumbnails; 30 Full size drawing; 31 Final, mirrored |
+| Extra: The cabinet | 32 Nerve cell; 33 Glass sea creature; 34 Zodiac wheel; 35 Alchemist's flask; 36 Sun and moon; 37 The great comet |
+| Extra: Sacred geometry | 38 Flower moon; 39 Metatron's cube; 40 The pore; 41 Ammonite; 42 Eye between circles; 43 Five solids |
+
+Old plates: nights 1, 2, 4, 5, 7, 9, 12, 14, 16, 20 and 21.
 
 ## Saving
 
@@ -38,14 +44,15 @@ Everything is saved on the phone first. Signing in with Google under More also k
 Plain HTML, CSS and JavaScript, no build step. Vercel puts every push to `main` online by itself.
 
 - `index.html`, `app.css`, `app.js`: the app
+- `geo.js`: the sacred geometry figures and where each one sits on each print
 - `data.js`: prompts, captions, stories with sources, ideas
 - `sync.js`: sign-in and backup
 - `sw.js`: offline copy. Raise `VERSION` when a picture or font changes.
-- `art/`: step pictures (`1a` shapes, `1b` outline, `1c` print) and the story picture sheet
+- `art/`: step pictures (`1a` shapes, `1b` outline, `1c` print, `1p` plate) and the two story picture sheets
 - `t/`: small versions for the wall
 - `supabase/`: database setup
 - `tools/`: the scripts that draw every picture
-- `fonts/`, `vendor/`: Almendra and Alegreya Sans, and the Supabase library, with their licenses
+- `fonts/`, `vendor/`: Almendra, Alegreya Sans and IM Fell (used in the plates), and the Supabase library, with their licenses
 
 ## About the stories
 

@@ -1,7 +1,7 @@
 -- Ink nights: one small row per saved thing (a night drawn, a photo, the block, settings). Newest change wins.
 create table public.ink_items (
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
-  key text not null check (key ~ '^(n([1-9]|[12][0-9]|3[01])|p([1-9]|[12][0-9]|3[01])|k[0-9]{1,3}|s:[a-z]{1,20}|ui|block)$'),
+  key text not null check (key ~ '^([np][1-9][0-9]?|k[0-9]{1,3}|s:[a-z]{1,20}|ui|block)$'),
   value jsonb,
   t bigint not null,
   saved_at timestamptz not null default clock_timestamp(),
@@ -42,6 +42,6 @@ values ('ink-pages', 'ink-pages', false, 3145728, array['image/jpeg']);
 create policy ink_pages_read on storage.objects for select to authenticated
   using (bucket_id = 'ink-pages' and (storage.foldername(name))[1] = (select auth.uid())::text);
 create policy ink_pages_add on storage.objects for insert to authenticated
-  with check (bucket_id = 'ink-pages' and name ~ ('^' || (select auth.uid())::text || '/([1-9]|[12][0-9]|3[01])-[0-9]{10,16}\.jpg$'));
+  with check (bucket_id = 'ink-pages' and name ~ ('^' || (select auth.uid())::text || '/[1-9][0-9]?-[0-9]{10,16}\.jpg$'));
 create policy ink_pages_remove on storage.objects for delete to authenticated
   using (bucket_id = 'ink-pages' and (storage.foldername(name))[1] = (select auth.uid())::text);

@@ -8,8 +8,8 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 // The backup in sync.js listens here.
 let saveOK=true,onSave=()=>{},onPhoto=()=>{};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(saveOK)toast("This browser isn't letting me save your progress.");saveOK=false}onSave()};
-const done=new Set(load('ink-nights',[]).filter(n=>n>=1&&n<=31));
-const UI=Object.assign({ink:'',short:false,secrets:[],kept:[],wall:'go',mins:15,timer:true,raw:false},load('ink-nights-ui',{}));
+const done=new Set(load('ink-nights',[]).filter(n=>n>=1&&n<=D.length)),main=()=>[...done].filter(n=>n<32).length;
+const UI=Object.assign({ink:'',short:false,secrets:[],kept:[],wall:'go',mins:15,timer:true,raw:false,plate:false,geo:true},load('ink-nights-ui',{}));
 const keepUI=()=>save('ink-nights-ui',UI);
 // Photos of her own pages, kept in the phone's database because they are big.
 const db=new Promise(r=>{try{const q=indexedDB.open('ink-pages',1);q.onupgradeneeded=()=>q.result.createObjectStore('p');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
@@ -28,12 +28,13 @@ pen:'<path d="M3 24l2-8L18 3l6 6L11 22zM6 19l2 2 2-1-3-3z" fill-rule="evenodd"/>
 cam:'<path fill-rule="evenodd" d="M9 5l2-3h6l2 3h5v18H3V5zm5 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/>'};
 const ic=n=>`<svg viewBox="0 0 27 27" aria-hidden="true">${I[n]}</svg>`;
 const st=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const S={l:st('M15 4l-8 8 8 8'),r:st('M9 4l8 8-8 8'),x:st('M5 5l14 14M19 5L5 19'),minus:st('M5 12h14'),plus:st('M5 12h14M12 5v14'),idea:st('M9 21h6M9 18h6c0-3 3-5 3-9a6 6 0 1 0-12 0c0 4 3 6 3 9z'),grid:st('M9 3v18M15 3v18M3 9h18M3 15h18'),flip:st('M12 2v20M8 6v12L3 18zM16 6v12l5 0z'),zoom:st('M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l6 6M10 7v6M7 10h6'),check:st('M4 13l5 5L20 6'),star:st('M12 2l2.400 7.600L22 12l-7.600 2.400L12 22l-2.400-7.600L2 12l7.600-2.400z')};
+const S={l:st('M15 4l-8 8 8 8'),r:st('M9 4l8 8-8 8'),x:st('M5 5l14 14M19 5L5 19'),minus:st('M5 12h14'),plus:st('M5 12h14M12 5v14'),idea:st('M9 21h6M9 18h6c0-3 3-5 3-9a6 6 0 1 0-12 0c0 4 3 6 3 9z'),geo:st('M9 3a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15 3a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM12 8.500a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13z'),grid:st('M9 3v18M15 3v18M3 9h18M3 15h18'),flip:st('M12 2v20M8 6v12L3 18zM16 6v12l5 0z'),zoom:st('M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l6 6M10 7v6M7 10h6'),check:st('M4 13l5 5L20 6'),star:st('M12 2l2.400 7.600L22 12l-7.600 2.400L12 22l-2.400-7.600L2 12l7.600-2.400z')};
 let tt;const toast=(t,ms=3200)=>{const e=$('#toast');($('#desk').open?$('#desk'):document.body).append(e);e.textContent=t;requestAnimationFrame(()=>e.classList.add('on'));clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),ms)};
 const seg=(name,opts,val,cls='')=>`<div class="seg ${cls}" role="group" aria-label="${name}">${opts.map(([v,l])=>`<button data-seg="${name}" data-v="${v}" aria-pressed="${String(v)===String(val)}">${l}</button>`).join('')}</div>`;
 const press=(name,v,r=document)=>$$(`[data-seg="${name}"]`,r).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
-const spr=n=>`<span class="ico" style="--x:${n%8/7*100}%;--y:${Math.floor(n/8)/27*100}%"></span>`;
-const TALES=Object.entries(BITS).flatMap(([id,l])=>l.map(([n,k,t,s,u])=>({id:+id,n,k,t,s,u}))),tale=n=>TALES.find(t=>t.n===n);
+// Story pictures: 0 to 223 sit on the first sheet, 224 to 309 on the second, and the geometry ones are drawn as lines.
+const spr=n=>{if(n>309)return`<span class="ico fig">${geoSvg(tale(n).g)}</span>`;const b=n>223,i=b?n-224:n;return`<span class="ico ${b?'two':''}" style="--x:${i%8/7*100}%;--y:${Math.floor(i/8)/(b?10:27)*100}%"></span>`};
+const TALES=Object.entries(BITS).flatMap(([id,l])=>l.map(([n,k,t,s,u,g])=>({id:+id,n,k,t,s,u,g}))),tale=n=>TALES.find(t=>t.n===n);
 const src=t=>t.s?(t.u?`<a href="${t.u}" target="_blank" rel="noopener">${t.s}</a>`:t.s):'';
 const star=n=>`<button class="round keep" data-keep="${n}" aria-label="Keep this story" aria-pressed="${UI.kept.includes(n)}">${S.star}</button>`;
 
@@ -48,11 +49,11 @@ function realMoon(d=new Date()){const T=(d/864e5+2440587.5-2451545)/36525,q=Math
 const e=D+6.289*s(m)-2.1*s(M)+1.274*s(2*D-m)+.658*s(2*D),lit=(1-Math.cos(e*q))/2,a=((e%360)+360)%360;
 return{lit,wane:a>180,name:lit<.02?'new moon':lit>.98?'full moon':Math.abs(lit-.5)<.05?(a<180?'first quarter':'last quarter'):(a<180?'waxing ':'waning ')+(lit<.5?'crescent':'gibbous')}}
 let moonReal=false,taps=0,tapT;
-function drawMoon(){const m=moonReal?realMoon():{lit:Math.max(.05,done.size/31),wane:false},f=m.lit,R=30,rx=Math.abs(R*(1-2*f)).toFixed(2);
+function drawMoon(){const m=moonReal?realMoon():{lit:Math.max(.05,main()/31),wane:false},f=m.lit,R=30,rx=Math.abs(R*(1-2*f)).toFixed(2);
 let h='';for(let y=-27;y<30;y+=4.5)h+=`M${-Math.sqrt(900-y*y)+2} ${y}h${(5+9*Math.abs(Math.sin(y*3))).toFixed(1)}`;
 $('#moon').innerHTML=`<svg viewBox="-36 -36 72 72"><circle r="31.500" fill="var(--ink)" stroke="var(--p)" stroke-width="1" stroke-opacity=".5"/><g transform="${m.wane?'scale(-1 1)':''}"><path class="lit" fill="var(--p)" d="M0 -30A30 30 0 0 1 0 30A${rx} 30 0 0 ${f<.5?0:1} 0 -30Z"/>${f>.55?`<g fill="var(--ink)" fill-opacity=".2"><circle cx="11" cy="-9" r="6"/><circle cx="14" cy="9" r="4"/><circle cx="3" cy="16" r="3"/></g>`:''}</g>${f>.97?`<path d="${h}" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.300"/>`:''}</svg><span id="hati"></span>`;
 $('#moon').setAttribute('aria-label',moonText())}
-const moonText=()=>{const m=realMoon();return moonReal?`The real moon now: ${m.name}, ${Math.round(m.lit*100)}% lit.`:done.size>30?'Your moon is full. All 31 drawn.':done.size?`Your moon: ${done.size} of 31 drawn. It fills as you draw.`:'Your moon fills as you draw. Tap again for the real one.'};
+const moonText=()=>{const m=realMoon();return moonReal?`The real moon now: ${m.name}, ${Math.round(m.lit*100)}% lit.`:main()>30?'Your moon is full. All 31 drawn.':main()?`Your moon: ${main()} of 31 drawn. It fills as you draw.`:'Your moon fills as you draw. Tap again for the real one.'};
 $('#moon').onclick=async()=>{clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1800);
 if(++taps>=9){taps=0;$('#sky').classList.add('eaten');await wait(calm?0:1700);const isNew=!UI.secrets.includes('hati');setInk('blood');found('hati',isNew?'Hati caught the moon. Blood moon ink is yours.':'Hati caught the moon again.');await wait(1900);$('#sky').classList.remove('eaten');return}
 moonReal=!moonReal;drawMoon();if(taps<4)toast(moonText());else if(taps===6)toast('Something is running behind it.')};
@@ -64,11 +65,14 @@ function setInk(k){UI.ink=k;keepUI();applyInk()}
 function applyInk(){const r=document.documentElement;UI.ink?r.dataset.ink=UI.ink:delete r.dataset.ink;$('meta[name=theme-color]').content=getComputedStyle(r).getPropertyValue('--ink').trim();paintBlock();$$('[data-ink-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.inkPick===UI.ink))}
 
 /* ---------- The big picture: three layers, swipe or tap ---------- */
-const big=(id,step=2)=>`<div class="art" data-id="${id}" data-step="${step}"><div class="pr">${[...'abc'].map((k,i)=>`<img src="art/${id}${k}.webp" alt="${i===step?`${D[id-1].t}, ${['basic shapes','outline','finished print'][i]}`:''}">`).join('')}</div><div class="fx"></div><div class="grid"></div>${done.has(id)?'<div class="stamp">Drawn</div>':''}</div>`;
-const STEPS=[[0,'1. Shapes'],[1,'2. Outline'],[2,'3. Print']];
+const isPlate=id=>UI.plate&&id in PLATES,cap=(id,s)=>s===2&&isPlate(id)?PLATES[id]:ART[id-1][s];
+const big=(id,step=2)=>`<div class="art ${UI.geo?'geoon':''}" data-id="${id}" data-step="${step}"><div class="pr">${[...'abc'].map((k,i)=>`<img src="art/${id}${i===2&&isPlate(id)?'p':k}.webp" alt="${i===step?`${D[id-1].t}, ${['basic shapes','outline','finished print'][i]}`:''}">`).join('')}${geoOn(id,isPlate(id)&&step===2)}</div><div class="fx"></div><div class="grid"></div>${done.has(id)?'<div class="stamp">Drawn</div>':''}</div>`;
+const STEPS=[[0,'1. Shapes'],[1,'2. Outline'],[2,'3. Finished']];
 function setStep(root,s){const a=$('.art',root);s=Math.max(0,Math.min(2,s));a.dataset.step=s;a.classList.remove('pull');$('.brayer',a)?.remove();$('.fx',a).innerHTML='';
 $$('img',a).forEach((im,i)=>im.alt=i===s?`${D[a.dataset.id-1].t}, step ${s+1}`:'');
-$('.stamp',a)?.toggleAttribute('hidden',s<2);press('step',s,root);$('.cap',root).textContent=ART[a.dataset.id-1][s]}
+$('.stamp',a)?.toggleAttribute('hidden',s<2);press('step',s,root);$('.cap',root).textContent=cap(a.dataset.id,s);if(isPlate(+a.dataset.id))$('.geo',a).outerHTML=geoOn(a.dataset.id,s===2)}
+// The same night as a woodcut or as an old scientific plate.
+function look(v){UI.plate=v==='plate';keepUI();const a=$('#v-tonight .art'),y=scrollY,s=+a.dataset.step;tonight(cur);if(s<2)setStep($('#v-tonight'),2);scrollTo(0,y)}
 let px=null;
 document.addEventListener('pointerdown',e=>{const a=e.target.closest('.art');px=a&&{a,x:e.clientX,y:e.clientY}});
 document.addEventListener('pointerup',e=>{if(!px)return;const{a,x,y}=px,dx=e.clientX-x,dy=e.clientY-y,root=a.closest('.desk,#v-tonight');px=null;
@@ -79,16 +83,19 @@ else if(Math.abs(dx)<9&&Math.abs(dy)<9&&!e.target.closest('.stamp')){const b=a.g
 /* ---------- Tonight ---------- */
 let cur=1;const skipped=new Set();
 const nextUp=()=>{const l=D.filter(d=>!done.has(d.id));let d=l.find(d=>!skipped.has(d.id));if(!d&&l.length){skipped.clear();d=l[0]}return d?d.id:0};
-const actions=id=>done.has(id)?`${done.size<31?`<button class="btn go" data-do="next">Next drawing</button>`:`<button class="btn go" data-do="carve">All 31 drawn. Go carve one</button>`}<button class="btn" data-do="desk">Draw it again</button><button class="btn" data-do="undo">Not drawn yet</button>`
+const actions=id=>done.has(id)?`${done.size<D.length?`<button class="btn go" data-do="next">Next drawing</button>`:`<button class="btn go" data-do="carve">All drawn. Go carve one</button>`}<button class="btn" data-do="desk">Draw it again</button><button class="btn" data-do="undo">Not drawn yet</button>`
 :`<button class="btn go" data-do="desk">${ic('pen')}Start drawing${UI.timer?`, ${UI.mins} min`:''}</button><button class="btn" data-do="drew">I drew it</button><button class="btn" data-do="another">Show me another</button>`;
+const geoBtn=(t=1)=>`<button class="tool" data-tog="geoon" aria-pressed="${UI.geo}" aria-label="Geometry">${S.geo}${t?'Geometry':''}</button>`;
 const words=d=>UI.short?d.q:d.x;
 function tonight(id){cur=id;const d=D[id-1];
-$('#v-tonight').innerHTML=`<div class="head"><button class="round" data-do="prev" aria-label="Previous drawing">${S.l}</button><div><p>${W[d.w][0]}, night ${id} of 31</p><h2>${d.t}</h2></div><button class="round" data-do="fwd" aria-label="Following drawing">${S.r}</button></div>
+$('#v-tonight').innerHTML=`<div class="head"><button class="round" data-do="prev" aria-label="Previous drawing">${S.l}</button><div><p>${W[d.w][0]}, ${id<32?`night ${id} of 31`:'extra night'}</p><h2>${d.t}</h2></div><button class="round" data-do="fwd" aria-label="Following drawing">${S.r}</button></div>
 ${big(id)}<div style="margin-top:12px">${seg('step',STEPS,2)}</div>
-<div class="under"><p class="cap">${ART[id-1][2]}</p><button class="tool" data-tog="gridon" aria-pressed="false">${S.grid}Grid</button><button class="tool" data-tog="flip" aria-pressed="false">${S.flip}Flip</button></div>
+${id in PLATES?`<div style="margin-top:8px">${seg('look',[['wood','Woodcut'],['plate','Old plate']],UI.plate?'plate':'wood')}</div>`:''}
+<p class="cap">${cap(id,2)}</p><div class="under tools">${geoBtn()}<button class="tool" data-tog="gridon" aria-pressed="false">${S.grid}Grid</button><button class="tool" data-tog="flip" aria-pressed="false">${S.flip}Flip</button></div>
 ${seg('short',[[false,'Full version'],[true,'Short version']],UI.short,'mini')}<p id="sayit">${words(d)}</p>
 <div class="act">${actions(id)}</div>
-<h2 class="s">Stories to borrow</h2><p class="hintline">${BITS[id].length} for this one. Swipe through them.</p><div class="rail">${TALES.filter(t=>t.id===id).map(t=>`<article class="tale"><div class="top">${spr(t.n)}${star(t.n)}</div><p><span class="k">${t.k}.</span> ${t.t}</p>${t.s?`<p class="src">${src(t)}</p>`:''}</article>`).join('')}</div>
+<h2 class="s">The geometry</h2><div class="bones"><button data-do="redraw" aria-label="Draw it again, line by line">${geoSvg(ON[id][0])}</button><div><h3>${GEO[ON[id][0]].n}</h3><p>${GEO[ON[id][0]].how}</p></div></div>
+<h2 class="s">Stories to borrow</h2><p class="hintline">${BITS[id].length} for this one. Swipe through them.</p><div class="rail">${TALES.filter(t=>t.id===id).sort((a,b)=>b.n-a.n).map(t=>`<article class="tale"><div class="top">${spr(t.n)}${star(t.n)}</div><p><span class="k">${t.k}.</span> ${t.t}</p>${t.s?`<p class="src">${src(t)}</p>`:''}</article>`).join('')}</div>
 <div class="work"><h3>Work it in</h3><ul>${WORK[id].map(w=>`<li>${w}</li>`).join('')}</ul></div>
 <h2 class="s">Your page</h2><div class="page" id="page"></div>
 <h2 class="s">More to look at</h2><a class="btn" style="width:100%;text-decoration:none" href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&amp;type=image&amp;search=${encodeURIComponent(FIND[id-1])}" target="_blank" rel="noopener">Photos and old prints</a>`;
@@ -103,21 +110,22 @@ async function finish(id){done.add(id);save('ink-nights',[...done]);skipped.dele
 if($('#desk').open)closeDesk();go('tonight',id);const a=$('#v-tonight .art');scrollTo({top:Math.max(0,a.getBoundingClientRect().top+scrollY-70),behavior:calm?'auto':'smooth'});
 if(!calm){$('.pr',a).insertAdjacentHTML('beforeend','<div class="brayer"></div>');a.classList.add('pull');$('.stamp',a).classList.add('new')}
 moonReal=false;drawMoon();await wait(calm?0:1800);$('.brayer',a)?.remove();a.classList.remove('pull');
-toast(done.size===31?'All 31. Your moon is full.':[7,14,21,28].includes(done.size)?`${done.size} drawings. That’s a whole week’s worth.`:pick(CHEER))}
+toast(id<32&&main()===31?'All 31. Your moon is full.':[7,14,21,28].includes(done.size)?`${done.size} drawings. That’s a whole week’s worth.`:pick(CHEER))}
 
 /* ---------- Prints wall ---------- */
 const groups=()=>W.map((w,i)=>D.filter(d=>d.w===i));
 function wall(){$('#v-prints').innerHTML=`${seg('wall',[['go','As I go'],['all','All prints'],['mine','My pages']],UI.wall)}
-${groups().map((l,i)=>`<section class="chap"><div class="top"><h2>${W[i][0]}</h2><span>${l.filter(d=>done.has(d.id)).length} of ${l.length}</span></div><details class="how"><summary>The technique</summary>${SW[i]}</details><div class="wall">${l.map(tile).join('')}<p class="goal">${W[i][1]}</p></div></section>`).join('')}`}
+${UI.wall==='mine'?'':`<div style="margin-top:8px">${seg('wlook',[['wood','Woodcuts'],['plate','Old plates']],UI.plate?'plate':'wood')}</div>`}
+${groups().map((l,i)=>`<section class="chap"><div class="top"><h2>${geoSvg(['seed','flower','taiji','trio','golden','dodeca','metatron'][i],'aria-hidden="true"')}${W[i][0]}</h2><span>${l.filter(d=>done.has(d.id)).length} of ${l.length}</span></div><details class="how"><summary>The technique</summary>${SW[i]}</details><div class="wall">${l.map(tile).join('')}<p class="goal">${W[i][1]}</p></div></section>`).join('')}`}
 function tile(d){const on=done.has(d.id),mine=UI.wall==='mine'&&pages[d.id],full=UI.wall==='all'||(UI.wall==='go'&&on);
-return`<a class="tile ${on?'on':''}" href="#night-${d.id}"><div class="pr ${mine?`tint photo ${UI.raw?'raw':''}`:full?'':'tint line'}"><img src="${mine||`t/${d.id}${full?'c':'b'}.webp`}" loading="lazy" alt="">${on?`<i>${S.check}</i>`:''}</div>${d.id}. ${d.t}${on?'<span style="position:absolute;clip-path:inset(50%)">, drawn</span>':''}</a>`}
+return`<a class="tile ${on?'on':''}" href="#night-${d.id}"><div class="pr ${mine?`tint photo ${UI.raw?'raw':''}`:full?'':'tint line'}"><img src="${mine||`t/${d.id}${full?(isPlate(d.id)?'p':'c'):'b'}.webp`}" loading="lazy" alt="">${on?`<i>${S.check}</i>`:''}</div>${d.id}. ${d.t}${on?'<span style="position:absolute;clip-path:inset(50%)">, drawn</span>':''}</a>`}
 
 /* ---------- Stories ---------- */
-const KIND={norse:['Norse','Viking Age','Runes','Gotland','Bronze Age'],nature:['Nature','Deep time','Night sky','Science','Math'],sweden:['Swedish','Sweden','Finland','Nordic','Norway','Close to home'],world:['Egypt','Japan','Greece','Aztec','Irish','Mexico','The name','Shared charm','Many places','Turkey','Carthage','Pacific Northwest','Medieval','England','Italy','New Zealand','Malta','Bible'],lore:['Folklore','Myth check','Craft','Puzzle','Tattoo','Words','Everyday','Birch bark']};
-const FILT=[['all','All'],['norse','Norse'],['nature','Nature and science'],['sweden','The North'],['world','Elsewhere'],['lore','Lore and craft'],['kept','Kept']];
+const KIND={science:['Old science'],alchemy:['Alchemy','Zodiac','Night sky','Magic'],geo:['Geometry'],norse:['Norse','Viking Age','Runes','Gotland','Bronze Age'],nature:['Nature','Deep time','Night sky','Science','Math'],sweden:['Swedish','Sweden','Finland','Nordic','Norway','Close to home'],world:['Egypt','Japan','Greece','Aztec','Irish','Mexico','The name','Shared charm','Many places','Turkey','Carthage','Pacific Northwest','Medieval','England','Italy','New Zealand','Malta','Bible'],lore:['Folklore','Myth check','Craft','Puzzle','Tattoo','Words','Everyday','Birch bark']};
+const FILT=[['all','All'],['science','Old science'],['alchemy','Alchemy and sky'],['geo','Geometry'],['norse','Norse'],['nature','Nature and science'],['sweden','The North'],['world','Elsewhere'],['lore','Lore and craft'],['kept','Kept']];
 let filt='all',dealt=null;
 const BACK=(()=>{let s='';for(let a=0;a<360;a+=7.5)s+=`<path d="M150 182L${(150+190*Math.cos(a*Math.PI/180)).toFixed(1)} ${(182+230*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke-width="${a%15?1:2.4}"/>`;let l='';for(let i=0;i<8;i++){const y=60+i*34;l+=`<path d="M24 ${y}q14-12 14-26q-15 6-14 26zM276 ${y}q-14-12-14-26q15 6 14 26z"/>`}
-return`<svg viewBox="0 0 300 364" aria-hidden="true"><g stroke="var(--p)" stroke-opacity=".75">${s}</g><circle cx="150" cy="182" r="86" fill="var(--ink)"/><rect x="0" y="0" width="300" height="364" fill="none" stroke="var(--p)" stroke-width="5"/><rect x="5" y="30" width="38" height="304" fill="var(--ink)"/><rect x="257" y="30" width="38" height="304" fill="var(--ink)"/><g fill="var(--p)">${l}<path d="M84 182Q150 118 216 182Q150 246 84 182Z"/></g><circle cx="150" cy="182" r="29" fill="var(--ink)"/><path d="M158 162a20 20 0 1 0 12 26a17 17 0 0 1-12-26z" fill="var(--p)"/>${[...Array(9)].map((_,i)=>{const a=(200+i*17.5)*Math.PI/180;return`<circle cx="${150+72*Math.cos(a)}" cy="${182+72*Math.sin(a)}" r="${i%2?2:3.5}" fill="var(--p)"/>`}).join('')}<g fill="var(--ink)"><rect x="66" y="318" width="168" height="34"/></g><text x="150" y="342" text-anchor="middle" fill="var(--p)" font-family="Almendra" font-weight="700" font-size="22">Tap to turn</text></svg>`})();
+return`<svg viewBox="0 0 300 364" aria-hidden="true"><g stroke="var(--p)" stroke-opacity=".75">${s}</g><circle cx="150" cy="182" r="92" fill="var(--ink)"/><g transform="translate(150 182) scale(.86)" fill="none" stroke="var(--p)" stroke-width="1.300">${GEO.flower.p.map(d=>`<path d="${d}"/>`).join('')}</g><rect x="0" y="0" width="300" height="364" fill="none" stroke="var(--p)" stroke-width="5"/><rect x="5" y="30" width="38" height="304" fill="var(--ink)"/><rect x="257" y="30" width="38" height="304" fill="var(--ink)"/><g fill="var(--p)">${l}<path d="M84 182Q150 118 216 182Q150 246 84 182Z"/></g><circle cx="150" cy="182" r="29" fill="var(--ink)"/><path d="M158 162a20 20 0 1 0 12 26a17 17 0 0 1-12-26z" fill="var(--p)"/><g fill="var(--ink)"><rect x="66" y="318" width="168" height="34"/></g><text x="150" y="342" text-anchor="middle" fill="var(--p)" font-family="Almendra" font-weight="700" font-size="22">Tap to turn</text></svg>`})();
 const face=t=>`${spr(t.n)}<span class="k">${t.k}</span><span class="t">${t.t}</span>`;
 function stories(){$('#v-stories').innerHTML=`<div class="deck"><button class="card" data-do="deal" aria-label="Turn over a story card"><span class="face b">${BACK}</span><span class="face f" aria-live="polite"></span></button></div><div id="dealt" class="row" style="justify-content:center;min-height:50px"></div>
 <h2 class="s">All the stories</h2><div class="chips">${FILT.map(([k,l])=>`<button class="tool" data-filt="${k}" aria-pressed="${k===filt}">${l}</button>`).join('')}</div><div class="list" id="list"></div>`;dealt=null;list()}
@@ -128,13 +136,14 @@ let t;do t=pick(TALES);while(t===dealt);dealt=t;$('.f',c).innerHTML=face(t);c.cl
 $('#dealt').innerHTML=`<a class="btn" style="text-decoration:none" href="#night-${t.id}">Draw it: ${D[t.id-1].t}</a>${star(t.n)}`}
 
 /* ---------- Carving block ---------- */
-const N=1000;let strokes=load('ink-nights-block',[]),undoAll=null,tool='u',fold=1,ghost=false,live=null,base;
-const FOLDS=[[1,'Free'],[2,'Mirror'],[6,'Six'],[9,'Nine']],TOOLS=[['v','Fine'],['u','Wide'],['c','Clear out']],WID={v:7,u:18,c:46};
+const N=1000;let boneAt=0;const BONES=['','seed','flower','vesica','hexa','octa','nona','golden'],boneTxt=()=>`Geometry: ${boneAt?GEO[BONES[boneAt]].n:'off'}`;
+let strokes=load('ink-nights-block',[]),undoAll=null,tool='u',fold=1,ghost=false,live=null,base;
+const FOLDS=[[1,'Free'],[2,'Mirror'],[6,'Six'],[8,'Eight'],[9,'Nine']],TOOLS=[['v','Fine'],['u','Wide'],['c','Clear out']],WID={v:7,u:18,c:46};
 const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 function carve(){$('#v-carve').innerHTML=`<p>Drag to cut into the block. What you cut away stays light, and what you leave prints dark, same as real lino.</p>
-<div class="block" id="block"><canvas width="${N}" height="${N}" id="cb" role="img" aria-label="Carving block. Drag to carve."></canvas><canvas width="${N}" height="${N}" id="cl" aria-hidden="true"></canvas><div class="ghost" ${ghost?'':'hidden'}><img src="art/${cur}b.webp" alt=""></div><div id="hint" ${strokes.length?'style="opacity:0"':''}>${ic('gouge')}<span>Drag to carve</span></div></div>
+<div class="block" id="block"><canvas width="${N}" height="${N}" id="cb" role="img" aria-label="Carving block. Drag to carve."></canvas><canvas width="${N}" height="${N}" id="cl" aria-hidden="true"></canvas><div class="ghost" ${ghost?'':'hidden'}><img src="art/${cur}b.webp" alt=""></div><div id="bones">${boneAt?geoSvg(BONES[boneAt]):''}</div><div id="hint" ${strokes.length?'style="opacity:0"':''}>${ic('gouge')}<span>Drag to carve</span></div></div>
 <div class="lab"><b>Gouge</b>${seg('tool',TOOLS,tool)}</div><div class="lab"><b>Symmetry</b>${seg('fold',FOLDS,fold)}</div>
-<div class="row"><button class="tool" data-do="undoCut">Undo</button><button class="tool" data-do="fresh">New block</button><button class="tool" data-do="ghost" aria-pressed="${ghost}">Guide: ${D[cur-1].t}</button></div>
+<div class="row"><button class="tool" data-do="undoCut">Undo</button><button class="tool" data-do="fresh">New block</button><button class="tool" data-do="ghost" aria-pressed="${ghost}">Guide: ${D[cur-1].t}</button><button class="tool" data-do="bones">${boneTxt()}</button></div>
 <button class="btn go" style="width:100%;margin-top:16px;min-height:58px;font-size:19px" data-do="pull">Pull a print</button><div id="pulled" class="row" style="margin-top:12px"></div>
 <p style="margin-top:14px">Watch the print turn over: it comes out as a mirror image. That is why night 31 asks you to trace your drawing in reverse.</p>`;
 base=$('#cb').getContext('2d');paintBlock();const c=$('#block');
@@ -170,7 +179,7 @@ function setMins(d){const was=UI.mins;UI.timer=true;UI.mins=Math.max(1,Math.min(
 if(endAt||left)left=Math.max(5,s+(UI.mins-was)*60);else left=total();if(endAt)endAt=Date.now()+left*1000;else if(!$('#desk').dataset.paused)light(left);burn()}
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 function openDesk(){const d=D[cur-1];$('#desk').innerHTML=`<div class="desk"><div class="row" style="flex-wrap:nowrap"><button class="round" data-do="closeDesk" aria-label="Close">${S.x}</button><h2>${d.t}</h2><span class="round"></span></div>
-<div class="stage">${big(cur,0)}</div>${seg('step',STEPS,0)}<div class="under" style="margin:0"><p class="cap">${ART[cur-1][0]}</p><button class="tool" data-tog="gridon" aria-pressed="false" aria-label="Grid">${S.grid}</button><button class="tool" data-tog="flip" aria-pressed="false" aria-label="Flip">${S.flip}</button><button class="tool" data-tog="zoom" aria-pressed="false" aria-label="Zoom in">${S.zoom}</button><button class="tool" data-do="idea" aria-label="Give me an idea">${S.idea}</button></div>
+<div class="stage">${big(cur,0)}</div>${seg('step',STEPS,0)}<div class="under" style="margin:0"><p class="cap">${cap(cur,0)}</p>${geoBtn(0)}<button class="tool" data-tog="gridon" aria-pressed="false" aria-label="Grid">${S.grid}</button><button class="tool" data-tog="flip" aria-pressed="false" aria-label="Flip">${S.flip}</button><button class="tool" data-tog="zoom" aria-pressed="false" aria-label="Zoom in">${S.zoom}</button><button class="tool" data-do="idea" aria-label="Give me an idea">${S.idea}</button></div>
 <div class="burn"><button data-do="candle" aria-label="Pause or light the candle"><svg viewBox="0 0 58 104"><path d="M8 96h42l-6 7H14z" fill="var(--p)"/><rect id="wax" x="18" width="22" fill="var(--p)"/><g id="fl"><path d="M29 0v-6" stroke="var(--bone)" stroke-width="2"/><path class="flame" d="M29-4c-8-6-6-12 0-22c6 10 8 16 0 22z" fill="var(--bone)"/></g></svg></button><div class="r"><b id="clock" role="timer"></b><div class="step"><button class="round" data-do="less" aria-label="Less time">${S.minus}</button><b id="mins"></b><button class="round" data-do="more" aria-label="More time">${S.plus}</button><button class="tool" data-do="timer" id="tmr"></button></div></div></div>
 <button class="btn go" data-do="drew">I drew it</button></div>`;$('.stamp',$('#desk'))?.remove();
 $('#desk').showModal();document.documentElement.style.overflow='hidden';light(total());try{navigator.wakeLock?.request('screen').then(l=>{lock=l;if(!$('#desk').open)l.release()},()=>{})}catch(e){}}
@@ -189,7 +198,7 @@ if(fresh&&UI.secrets.length>=9){toast('All nine found. Aurora ink is yours.',520
 const GOSSIP=['“Tell the eagle his nest smells like wet troll.”','“Tell the dragon even moss has a better personality.”','“The eagle says you chew like a goat. I’m only the messenger.”','“The dragon says your wings are mostly fluff.”','“You didn’t hear this from me, but the raven draws better than both of you.”'];
 const near=(x,y,a,b,r)=>Math.hypot(x-a,y-b)<r,vb=s=>`<svg viewBox="0 0 100 100">${s}</svg>`;
 let fxT;
-function poke(a,id,x,y){if(a.dataset.step!=='2')return;const f=$('.fx',a),show=(h,ms)=>{clearTimeout(fxT);f.innerHTML=h;fxT=setTimeout(()=>f.innerHTML='',ms)};
+function poke(a,id,x,y){if(a.dataset.step!=='2'||isPlate(id))return;const f=$('.fx',a),show=(h,ms)=>{clearTimeout(fxT);f.innerHTML=h;fxT=setTimeout(()=>f.innerHTML='',ms)};
 if(id===4&&y>15&&y<75){let s='';for(let i=0;i<34;i++){const c=pick([[50,34,20],[26,58,11],[74,50,12]]);s+=`<circle class="spore" cx="${c[0]+(Math.random()-.5)*2*c[2]}" cy="${c[1]+Math.random()*9}" r="${.35+Math.random()*.8}" fill="var(--bone)" style="--dx:${(Math.random()-.5)*34}px;--dy:${-30-Math.random()*50}px;animation-delay:${Math.random()}s"/>`}show(vb(s),4600);found('spores','Off they go.')}
 else if(id===5&&near(x,y,50,64,14)){show(vb('<g class="lid"><path d="M39.500 64Q50 54 60.500 64Q50 74 39.500 64Z" fill="var(--p)" stroke="var(--ink)" stroke-width=".8"/><path d="M40 64.500Q50 72 60 64.500M44 67.500l-1 2M48 69l-.4 2.200M52 69l.4 2.200M56 67.500l1 2" fill="none" stroke="var(--ink)" stroke-width=".9"/></g>'),1600);found('eye','It blinked.')}
 else if(id===13&&y>18){show('<div class="lights"></div>',7000);found('fox','Fox fires.')}
@@ -207,21 +216,21 @@ function more(){const c=UI.secrets.length;$('#v-more').innerHTML=`<h2 class="s" 
 <h2 class="s">The rest</h2>
 ${fold2('How it works','<ul><li>15 to 20 minutes a page, on whichever nights you like. Three or four a week is plenty.</li><li>Skip as many days as you want. Nothing is dated, so the next drawing waits for you.</li><li>Stuck on a blank page? Copy step 1. That already counts as starting.</li><li>Tired? Switch to the short version.</li><li>Not in the mood for a prompt? Tap Show me another. It stays on the list.</li><li>The finished prints show where to aim, not what to match. Skip the black background if you like.</li><li>Date every page and keep the bad ones.</li></ul>')}
 ${fold2('What you need','<ul><li>An A5 sketchbook, any smooth paper.</li><li>A 0.3 and a 0.8 fineliner.</li><li>A black brush pen for solid areas.</li><li>A pencil for loose layout. No carving tools yet.</li></ul>')}
-${fold2('The tools','<ul><li><b>Grid</b> splits the picture in thirds. Draw the same light lines on your page and copy one square at a time.</li><li><b>Flip</b> mirrors the picture. Mistakes jump out in a mirror, and prints come out reversed anyway.</li><li><b>Swipe</b> the picture to move between shapes, outline and print.</li><li><b>The candle</b> is your timer. Set it with plus and minus on the drawing screen, from 1 minute to 2 hours. Tap the candle to pause.</li><li><b>The lamp</b> gives you an idea to work in.</li><li><b>The moon</b> at the top fills as you draw. Tap it for the real one.</li></ul>')}
+${fold2('The tools','<ul><li><b>Geometry</b> shows circles and stars over the picture. Draw them first in pencil and hang the drawing on them. Tap the button to hide it.</li><li><b>Old plate</b> shows some nights as a scientific plate, drawn with thin lines and dots.</li><li><b>Grid</b> splits the picture in thirds. Draw the same light lines on your page and copy one square at a time.</li><li><b>Flip</b> mirrors the picture. Mistakes jump out in a mirror, and prints come out reversed anyway.</li><li><b>Swipe</b> the picture to move between shapes, outline and finished.</li><li><b>The candle</b> is your timer. Set it with plus and minus on the drawing screen, from 1 minute to 2 hours. Tap the candle to pause.</li><li><b>The lamp</b> gives you an idea to work in.</li><li><b>The moon</b> at the top fills as you draw. Tap it for the real one.</li></ul>')}
 ${fold2('About the stories','<p>Linked names go to a page that backs up the fact. Old texts such as the Prose Edda are named without a link. Facts with no source are widely known but were not looked up one by one.</p>')}
-${fold2('After night 31','<p>You’ll have one finished design, already in solid black and white and already mirrored. That is the point to buy a lino kit: a small soft block, a V gouge, a U gouge, a roller, and black block ink.</p>')}`;window.paintBackup?.()}
+${fold2('After night 31','<p>You’ll have one finished design, already in solid black and white and already mirrored. There are twelve extra nights after that if you want them, in The cabinet and Sacred geometry. This is also the point to buy a lino kit: a small soft block, a V gouge, a U gouge, a roller, and black block ink.</p>')}`;window.paintBackup?.()}
 
 /* ---------- Getting around ---------- */
 const TABS=[['tonight','Tonight','moon','31 nights<br>of ink'],['prints','Prints','wall','The wall'],['stories','Stories','book','Stories<br>to borrow'],['carve','Carve','gouge','The block'],['more','More','key','Odds<br>and ends']];
 $('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}">${ic(t[2])}${t[1]}</a>`).join('');
 let view='',pos={};
 const go=(v,id)=>{const h=v==='tonight'&&id?`night-${id}`:v;if(location.hash.slice(1)!==h)history.pushState(null,'','#'+h);show()};
-function show(){let h=location.hash.slice(1),id=+(h.match(/^night-(\d+)$/)||[])[1];if(id>=1&&id<=31)h='tonight';else id=0;const t=TABS.find(t=>t[0]===h)||TABS[0];
+function show(){let h=location.hash.slice(1),id=+(h.match(/^night-(\d+)$/)||[])[1];if(id>=1&&id<=D.length)h='tonight';else id=0;const t=TABS.find(t=>t[0]===h)||TABS[0];
 if($('#desk').open)closeDesk();if(view)pos[view]=scrollY;const same=view===t[0];view=t[0];
 TABS.forEach(x=>$('#v-'+x[0]).hidden=x!==t);$$('#tabs a').forEach((a,i)=>TABS[i]===t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('#title').innerHTML=t[3];
-({tonight:()=>tonight(id||nextUp()||31),prints:wall,stories,carve,more})[view]();scrollTo(0,view==='prints'&&!same?pos.prints||0:0)}
+({tonight:()=>tonight(id||nextUp()||D.length),prints:wall,stories,carve,more})[view]();scrollTo(0,view==='prints'&&!same?pos.prints||0:0)}
 addEventListener('popstate',show);addEventListener('hashchange',show);
-const hop=k=>{location.replace(`#night-${(cur-1+k+31)%31+1}`)};
+const hop=k=>{location.replace(`#night-${(cur-1+k+D.length)%D.length+1}`)};
 const DO={prev:()=>hop(-1),fwd:()=>hop(1),desk:openDesk,closeDesk,carve:()=>go('carve'),drew:()=>finish(cur),
 undo(){done.delete(cur);save('ink-nights',[...done]);drawMoon();tonight(cur)},next(){go('tonight',nextUp())},
 another(){skipped.add(cur);let n=nextUp();if(n===cur)n=D.find(d=>!done.has(d.id)&&d.id!==cur)?.id||cur;go('tonight',n)},
@@ -230,12 +239,14 @@ less:()=>setMins(-1),more:()=>setMins(1),timer(){UI.timer=!UI.timer;keepUI();lig
 idea(){const w=WORK[cur];toast(w[ideaAt++%w.length],5500)},
 undoCut(){if($('.sheet'))putAway();if(undoAll){strokes=undoAll;undoAll=null}else strokes.pop();paintBlock();save('ink-nights-block',strokes);$('#hint').style.opacity=strokes.length?0:1},
 fresh(){if(!strokes.length)return;putAway();undoAll=strokes;strokes=[];paintBlock();save('ink-nights-block',strokes);$('#hint').style.opacity=1;toast('Fresh block. Undo brings the old one back.')},
+redraw(){const s=$('.bones .gfig');s.classList.remove('go');void s.getBoundingClientRect();s.classList.add('go')},
+bones(){boneAt=(boneAt+1)%BONES.length;$('#bones').innerHTML=boneAt?geoSvg(BONES[boneAt]):'';$('[data-do=bones]').textContent=boneTxt()},
 ghost(){ghost=!ghost;$('.ghost').hidden=!ghost;$('[data-do=ghost]').setAttribute('aria-pressed',ghost)},
 async unphoto(){const n=cur;delete pages[n];page();onPhoto(n);try{await store('readwrite',o=>o.delete(n))}catch(e){}}};
-const SEG={step:(v,b)=>setStep(b.closest('.desk,#v-tonight'),+v),short(v){UI.short=v==='true';keepUI();$('#sayit').textContent=words(D[cur-1])},wall(v){UI.wall=v;keepUI();const y=scrollY;wall();scrollTo(0,y);if(v==='mine'&&!Object.keys(pages).length)toast('Add a photo on any night and it hangs here.')},raw(v){UI.raw=v==='true';keepUI();page()},tool:v=>tool=v,fold:v=>fold=+v};
+const SEG={look,wlook(v){UI.plate=v==='plate';keepUI();const y=scrollY;wall();scrollTo(0,y)},step:(v,b)=>setStep(b.closest('.desk,#v-tonight'),+v),short(v){UI.short=v==='true';keepUI();$('#sayit').textContent=words(D[cur-1])},wall(v){UI.wall=v;keepUI();const y=scrollY;wall();scrollTo(0,y);if(v==='mine'&&!Object.keys(pages).length)toast('Add a photo on any night and it hangs here.')},raw(v){UI.raw=v==='true';keepUI();page()},tool:v=>tool=v,fold:v=>fold=+v};
 document.addEventListener('click',e=>{let b;const t=e.target;
 if(b=t.closest('[data-seg]')){press(b.dataset.seg,b.dataset.v,b.closest('.seg'));SEG[b.dataset.seg](b.dataset.v,b)}
-else if(b=t.closest('[data-tog]')){const k=b.dataset.tog,r=b.closest('.desk,#v-tonight'),on=(k==='zoom'?$('.stage',r):$('.art',r)).classList.toggle(k);b.setAttribute('aria-pressed',on);if(k==='zoom'&&on){const s=$('.stage',r);s.scrollTo(s.clientWidth*.6,s.clientWidth*.6)}}
+else if(b=t.closest('[data-tog]')){const k=b.dataset.tog,r=b.closest('.desk,#v-tonight'),on=(k==='zoom'?$('.stage',r):$('.art',r)).classList.toggle(k);b.setAttribute('aria-pressed',on);if(k==='geoon'){UI.geo=on;keepUI();$$('.art').forEach(x=>x.classList.toggle(k,on));$$('[data-tog=geoon]').forEach(x=>x.setAttribute('aria-pressed',on))}if(k==='zoom'&&on){const s=$('.stage',r);s.scrollTo(s.clientWidth*.6,s.clientWidth*.6)}}
 else if(b=t.closest('[data-keep]')){const n=+b.dataset.keep,i=UI.kept.indexOf(n);i<0?UI.kept.push(n):UI.kept.splice(i,1);keepUI();$$(`[data-keep="${n}"]`).forEach(x=>x.setAttribute('aria-pressed',i<0));if(i<0)toast('Kept. Find it under Stories.')}
 else if(b=t.closest('[data-filt]')){filt=b.dataset.filt;$$('[data-filt]').forEach(x=>x.setAttribute('aria-pressed',x===b));list()}
 else if(b=t.closest('[data-ink-pick]')){if(b.dataset.locked)toast(b.dataset.inkPick==='blood'?'A wolf has this one.':'Find all nine hidden things for this one.');else setInk(b.dataset.inkPick)}
