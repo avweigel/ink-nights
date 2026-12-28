@@ -15,6 +15,7 @@ Open the link in Safari, tap Share, then Add to Home Screen. Open it once online
 - **Tonight:** one print in three steps (shapes, outline, finished print), with a grid, a mirror flip, a short version, stories to borrow and ideas to work in
 - **One drawing a night:** every prompt is one whole picture, with ideas for flowing lines, solid black, and what goes over the edge
 - **Geometry that fits:** where sacred geometry belongs in a drawing, the figure and how to use it. Everywhere else it stays in the stories.
+- **Lino cut:** six nights are traced from engravings from 1800 to 1895, and also come as a rougher lino cut
 - **Old plate:** eleven nights also come as a scientific plate in fine line and dots, after old botany and anatomy books
 - **Start drawing:** full screen with zoom, an idea button and a candle timer from 1 minute to 2 hours
 - **Prints:** a wall that fills up as you draw, with room for photos of your own pages
@@ -26,9 +27,9 @@ Open the link in Safari, tap Share, then Add to Home Screen. Open it once online
 
 | Chapter | Nights |
 | --- | --- |
-| Line | 1 Crescent moon; 2 Fern frond; 3 Dagger; 4 Three mushrooms; 5 Hamsa; 6 Key with thorns; 7 Moth, wings open |
+| Line | 1 Crescent moon; 2 Fern frond; 3 Dagger; 4 Mushrooms; 5 Hamsa; 6 Key with thorns; 7 Moth, wings open |
 | Texture | 8 Patterned hills; 9 Single feather; 10 Raven head; 11 Gnarled branch; 12 Snake; 13 Sleeping fox; 14 Beetle |
-| Black and white | 15 Night window; 16 One leaf, twice; 17 Crow silhouette; 18 Moonlit forest; 19 Candle and smoke; 20 Poison garden; 21 Skull and flowers |
+| Black and white | 15 Night window; 16 One leaf, twice; 17 Raven and moon; 18 Moonlit forest; 19 Candle and smoke; 20 Poison garden; 21 Skull and flowers |
 | Norse and knotwork | 22 Two strand twist; 23 Ring chain; 24 Ribbon beast; 25 Your initials in runes; 26 Two ravens; 27 World tree; 28 Wolf in a frame |
 | Make a print design | 29 The big shapes; 30 Add the lines; 31 Final, mirrored |
 | Extra: The cabinet | 32 Nerve cell; 33 Glass sea creature; 34 Zodiac wheel; 35 Alchemist's flask; 36 Sun and moon; 37 The great comet |
